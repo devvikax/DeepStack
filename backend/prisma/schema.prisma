@@ -1,0 +1,148 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Lead {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  company   String?
+  interest  String
+  budget    String
+  message   String
+  status    String   @default("NEW") // "NEW", "CONTACTED", "PROPOSAL_SENT", "WON", "LOST"
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id           String   @id @default(uuid())
+  slug         String   @unique
+  name         String
+  tagline      String
+  status       String // "Live", "Beta", "In Development", "Coming Soon"
+  tech         String // comma-separated values
+  impact       String?
+  role         String
+  category     String // "ai", "saas", "web", "automation"
+  challenge    String?
+  solution     String?
+  architecture String? // JSON string
+  timeline     String?
+  clientInfo   String?
+  featured     Boolean  @default(false)
+  visible      Boolean  @default(true)
+  imagePath    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id             Int     @id @default(autoincrement())
+  name           String
+  category       String // "ai", "saas", "web", "automation"
+  iconName       String
+  description    String
+  deliverable    String
+  mostRequested  Boolean @default(false)
+  displayOrder   Int     @default(0)
+}
+
+model Founder {
+  id           String  @id @default(uuid())
+  name         String
+  title        String
+  oneLiner     String
+  skills       String // comma-separated
+  linkedin     String?
+  github       String?
+  imagePath    String?
+  yearsTogether String
+  displayOrder Int     @default(0)
+}
+
+model Testimonial {
+  id          String   @id @default(uuid())
+  quote       String
+  clientName  String
+  clientTitle String
+  rating      Int      @default(5)
+  featured    Boolean  @default(false)
+  approved    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model PageView {
+  id        String   @id @default(uuid())
+  path      String
+  referrer  String?
+  userAgent String?
+  ipHash    String?
+  createdAt DateTime @default(now())
+}
+
+model SiteSettings {
+  id                String  @id @default("global")
+  heroTitle         String?
+  heroSub           String?
+  aboutStory        String?
+  aboutPhilosophy   String?
+  contactEmail      String?
+  contactResponse   String?
+  calendlyUrl       String?
+  availabilityOpen  Boolean @default(true)
+  availabilityBadge String?
+}
+
+model BookingSlot {
+  id          String        @id @default(uuid())
+  date        String        // Format: "YYYY-MM-DD"
+  timeSlot    String        // Format: "10:00 AM - 10:30 AM" or similar
+  isBooked    Boolean       @default(false)
+  isDisabled  Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  consultation Consultation?
+}
+
+model BlockedDate {
+  id        String   @id @default(uuid())
+  date      String   @unique // Format: "YYYY-MM-DD"
+  reason    String?  // e.g. "Holiday", "Personal Leave"
+  isHoliday Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Consultation {
+  id            String      @id @default(uuid())
+  referenceId   String      @unique // e.g. DST-2026-0001
+  slotId        String      @unique
+  slot          BookingSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  name          String
+  email         String
+  phone         String?
+  company       String?
+  service       String
+  budget        String?
+  description   String
+  status        String      @default("Pending") // "Pending", "Approved", "Rejected", "Scheduled", "Completed", "Cancelled"
+  leadScore     Int         @default(0)
+  priority      String      @default("Low") // "Low", "Medium", "High"
+  meetLink      String?
+  duration      String?
+  internalNotes String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}

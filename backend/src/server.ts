@@ -18,6 +18,8 @@ import settingsRouter from './routes/settings.js';
 import analyticsRouter from './routes/analytics.js';
 import publicRouter from './routes/public.js';
 import uploadRouter from './routes/upload.js';
+import consultationsRouter from './routes/consultations.js';
+import { startEmailRetryWorker } from './services/emailService.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -59,6 +61,7 @@ app.use('/api/settings', settingsRouter);
 app.use('/api/analytics', analyticsRouter);
 app.use('/api/public', publicRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/consultations', consultationsRouter);
 
 // Basic health check
 app.get('/health', (req, res) => {
@@ -67,4 +70,6 @@ app.get('/health', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`🚀 DeepStack backend server running on http://localhost:${PORT}`);
+  startEmailRetryWorker();
 });
+// Trigger watch reload after DATABASE_URL restoration

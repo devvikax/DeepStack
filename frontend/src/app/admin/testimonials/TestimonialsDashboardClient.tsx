@@ -107,21 +107,21 @@ export default function TestimonialsDashboardClient({ initialTestimonials }: Tes
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white font-sans">
-            Testimonials CMS
+          <h1 className="text-2xl font-black tracking-tight text-text-primary font-display flex items-center gap-2">
+            <span>Testimonials CMS</span>
           </h1>
-          <p className="text-gray-400 text-sm font-sans mt-1">
+          <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
             Moderate client quotes, rating metrics, display orders, and approval states.
           </p>
         </div>
         {!isEditing && (
           <button
             onClick={handleStartAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-500 hover:to-indigo-500 text-xs font-semibold cursor-pointer transition-all shadow-lg"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-[2px] border-black bg-accent text-white hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs font-bold font-mono transition-all cursor-pointer shadow-[2px_2px_0px_0px_#000000]"
           >
             <Plus className="w-4 h-4" />
             <span>Add Testimonial</span>
@@ -131,153 +131,150 @@ export default function TestimonialsDashboardClient({ initialTestimonials }: Tes
 
       {isEditing && currentTestimonial ? (
         /* Edit/Create Form Panel */
-        <div className="relative group">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur-md opacity-10 pointer-events-none" />
-          <div className="relative bg-[#0d1527]/50 border border-white/5 rounded-2xl p-6 sm:p-8 backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
-              <h3 className="text-lg font-bold text-white font-sans">
-                {currentTestimonial.id ? 'Edit Testimonial' : 'Add Client Review'}
-              </h3>
+        <div className="bg-surface border-[3px] border-black rounded-2xl p-6 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)]">
+          <div className="flex items-center justify-between border-b-[3px] border-black pb-4 mb-6">
+            <h3 className="text-lg font-black text-text-primary font-display">
+              {currentTestimonial.id ? 'Edit Testimonial' : 'Add Client Review'}
+            </h3>
+            <button
+              onClick={() => {
+                setIsEditing(false);
+                setCurrentTestimonial(null);
+              }}
+              className="p-1 rounded-lg border-[2px] border-black bg-bg text-text-secondary hover:text-text-primary hover:bg-surface-muted transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {errorMsg && (
+            <div className="p-3 mb-6 rounded-lg border-[2px] border-red-500 bg-red-500/10 text-red-500 text-xs font-mono font-bold">
+              {errorMsg}
+            </div>
+          )}
+
+          <form onSubmit={handleSave} className="space-y-6">
+            {/* Row 1: Client Name & Title */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-xs font-mono font-black text-text-secondary uppercase tracking-wider block">
+                  Client Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={currentTestimonial.clientName || ''}
+                  onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, clientName: e.target.value } : null)}
+                  placeholder="e.g. Sarah Connor"
+                  className="w-full px-4 py-2.5 bg-bg border-[2px] border-black rounded-lg text-text-primary placeholder-text-muted text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-accent transition-all font-sans"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-mono font-black text-text-secondary uppercase tracking-wider block">
+                  Client Title & Company *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={currentTestimonial.clientTitle || ''}
+                  onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, clientTitle: e.target.value } : null)}
+                  placeholder="e.g. Director of Tech, Cyberdyne"
+                  className="w-full px-4 py-2.5 bg-bg border-[2px] border-black rounded-lg text-text-primary placeholder-text-muted text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-accent transition-all font-sans"
+                />
+              </div>
+            </div>
+
+            {/* Rating Star Select */}
+            <div className="space-y-2">
+              <label className="text-xs font-mono font-black text-text-secondary uppercase tracking-wider block">
+                Rating (Stars)
+              </label>
+              <div className="flex items-center gap-1.5">
+                {[1, 2, 3, 4, 5].map((starValue) => (
+                  <button
+                    type="button"
+                    key={starValue}
+                    onClick={() => setCurrentTestimonial(prev => prev ? { ...prev, rating: starValue } : null)}
+                    className="p-1 cursor-pointer transition-transform hover:scale-110"
+                  >
+                    <Star 
+                      className={`w-6 h-6 stroke-black stroke-[1.5px] ${
+                        starValue <= (currentTestimonial.rating || 5)
+                          ? 'text-yellow-400 fill-yellow-400' 
+                          : 'text-text-muted/20 fill-transparent'
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quote Content */}
+            <div className="space-y-2">
+              <label className="text-xs font-mono font-black text-text-secondary uppercase tracking-wider block">
+                Quote Review Content *
+              </label>
+              <textarea
+                required
+                rows={4}
+                value={currentTestimonial.quote || ''}
+                onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, quote: e.target.value } : null)}
+                placeholder="Insert the review text here..."
+                className="w-full p-3 bg-bg border-[2px] border-black rounded-lg text-text-primary placeholder-text-muted text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-accent transition-all font-sans resize-none"
+              />
+            </div>
+
+            {/* Featured & Approved Checks */}
+            <div className="flex flex-wrap items-center gap-6 pt-2">
+              <label className="flex items-center gap-2.5 text-xs font-mono font-black text-text-secondary cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={currentTestimonial.approved ?? true}
+                  onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, approved: e.target.checked } : null)}
+                  className="w-4 h-4 text-accent border-[2px] border-black rounded focus:ring-accent bg-bg accent-accent cursor-pointer"
+                />
+                <span>Approved for Public view</span>
+              </label>
+
+              <label className="flex items-center gap-2.5 text-xs font-mono font-black text-text-secondary cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={currentTestimonial.featured ?? true}
+                  onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, featured: e.target.checked } : null)}
+                  className="w-4 h-4 text-accent border-[2px] border-black rounded focus:ring-accent bg-bg accent-accent cursor-pointer"
+                />
+                <span>Feature on home carousel</span>
+              </label>
+            </div>
+
+            {/* Save & Cancel */}
+            <div className="flex justify-end gap-3 pt-4 border-t-[3px] border-black">
               <button
+                type="button"
                 onClick={() => {
                   setIsEditing(false);
                   setCurrentTestimonial(null);
                 }}
-                className="p-1 rounded border border-white/10 text-gray-400 hover:text-white"
+                className="px-4 py-2 rounded-lg border-[2px] border-black bg-bg text-text-primary hover:bg-surface-muted text-xs font-bold font-mono transition-all cursor-pointer shadow-[2px_2px_0px_0px_#000000]"
               >
-                <X className="w-4 h-4" />
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isPending}
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg border-[2px] border-black bg-accent text-white hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-bold font-mono transition-all disabled:opacity-50 cursor-pointer"
+              >
+                {isPending ? 'Saving...' : 'Save Testimonial'}
               </button>
             </div>
-
-            {errorMsg && (
-              <div className="p-3 mb-6 rounded-lg border border-red-500/20 bg-red-500/5 text-red-400 text-xs font-sans">
-                {errorMsg}
-              </div>
-            )}
-
-            <form onSubmit={handleSave} className="space-y-6">
-              {/* Row 1: Client Name & Title */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-300 font-sans">
-                    Client Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={currentTestimonial.clientName || ''}
-                    onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, clientName: e.target.value } : null)}
-                    placeholder="e.g. Sarah Connor"
-                    className="w-full px-4 py-2.5 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-600 text-xs focus:outline-none focus:border-violet-500 transition-all font-sans"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-300 font-sans">
-                    Client Title & Company *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={currentTestimonial.clientTitle || ''}
-                    onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, clientTitle: e.target.value } : null)}
-                    placeholder="e.g. Director of Tech, Cyberdyne"
-                    className="w-full px-4 py-2.5 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-600 text-xs focus:outline-none focus:border-violet-500 transition-all font-sans"
-                  />
-                </div>
-              </div>
-
-              {/* Rating Star Select */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-300 font-sans block">
-                  Rating Rating (Stars)
-                </label>
-                <div className="flex items-center gap-1">
-                  {[1, 2, 3, 4, 5].map((starValue) => (
-                    <button
-                      type="button"
-                      key={starValue}
-                      onClick={() => setCurrentTestimonial(prev => prev ? { ...prev, rating: starValue } : null)}
-                      className="p-1 cursor-pointer transition-transform hover:scale-110"
-                    >
-                      <Star 
-                        className={`w-6 h-6 ${
-                          starValue <= (currentTestimonial.rating || 5)
-                            ? 'text-yellow-400 fill-yellow-400' 
-                            : 'text-gray-600'
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Quote Content */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-300 font-sans">
-                  Quote Review Content *
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  value={currentTestimonial.quote || ''}
-                  onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, quote: e.target.value } : null)}
-                  placeholder="Insert the review text here..."
-                  className="w-full p-3 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-600 text-xs focus:outline-none focus:border-violet-500 transition-all font-sans resize-none"
-                />
-              </div>
-
-              {/* Featured & Approved Checks */}
-              <div className="flex items-center gap-6 pt-2">
-                <label className="flex items-center gap-2 text-xs font-semibold text-gray-300 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={currentTestimonial.approved ?? true}
-                    onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, approved: e.target.checked } : null)}
-                    className="w-4 h-4 accent-violet-600 rounded bg-[#070b16] border border-white/10"
-                  />
-                  <span>Approved for Public view</span>
-                </label>
-
-                <label className="flex items-center gap-2 text-xs font-semibold text-gray-300 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={currentTestimonial.featured ?? true}
-                    onChange={(e) => setCurrentTestimonial(prev => prev ? { ...prev, featured: e.target.checked } : null)}
-                    className="w-4 h-4 accent-violet-600 rounded bg-[#070b16] border border-white/10"
-                  />
-                  <span>Feature on home carousel</span>
-                </label>
-              </div>
-
-              {/* Save & Cancel */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-white/5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsEditing(false);
-                    setCurrentTestimonial(null);
-                  }}
-                  className="px-4 py-2 rounded-xl border border-white/10 text-gray-400 hover:text-white text-xs font-semibold cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-500 hover:to-indigo-500 text-xs font-semibold cursor-pointer transition-all disabled:opacity-50"
-                >
-                  {isPending ? 'Saving...' : 'Save Testimonial'}
-                </button>
-              </div>
-            </form>
-          </div>
+          </form>
         </div>
       ) : (
         /* Testimonials Grid View */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((testimonial) => (
-            <div key={testimonial.id} className="relative group/card bg-[#0d1527]/40 border border-white/5 rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xl">
+            <div key={testimonial.id} className="relative bg-surface border-[3px] border-black rounded-2xl p-6 flex flex-col justify-between space-y-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_0px_var(--accent)] transition-all duration-200">
               <div className="space-y-4">
                 {/* Header line with stars & status */}
                 <div className="flex items-center justify-between">
@@ -285,10 +282,10 @@ export default function TestimonialsDashboardClient({ initialTestimonials }: Tes
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star 
                         key={i} 
-                        className={`w-3.5 h-3.5 ${
+                        className={`w-3.5 h-3.5 stroke-black stroke-[1px] ${
                           i < testimonial.rating 
                             ? 'text-yellow-400 fill-yellow-400' 
-                            : 'text-gray-600'
+                            : 'text-text-muted/20 fill-transparent'
                         }`} 
                       />
                     ))}
@@ -296,17 +293,17 @@ export default function TestimonialsDashboardClient({ initialTestimonials }: Tes
 
                   <div className="flex items-center gap-1.5">
                     {testimonial.approved ? (
-                      <span className="p-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400" title="Approved">
+                      <span className="p-1 rounded-md bg-emerald-500 border-[1.5px] border-black text-black shadow-[1.5px_1.5px_0px_0px_#000000]" title="Approved">
                         <Eye className="w-3.5 h-3.5" />
                       </span>
                     ) : (
-                      <span className="p-1 rounded bg-gray-500/10 border border-gray-500/20 text-gray-500" title="Needs Moderation">
+                      <span className="p-1 rounded-md bg-surface-muted border-[1.5px] border-black text-text-muted shadow-[1.5px_1.5px_0px_0px_#000000]" title="Needs Moderation">
                         <EyeOff className="w-3.5 h-3.5" />
                       </span>
                     )}
 
                     {testimonial.featured && (
-                      <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[9px] font-bold uppercase">
+                      <span className="px-1.5 py-0.5 rounded-md border-[1.5px] border-black bg-accent-secondary text-black text-[9px] font-black uppercase shadow-[1.5px_1.5px_0px_0px_#000000]">
                         Featured
                       </span>
                     )}
@@ -314,20 +311,20 @@ export default function TestimonialsDashboardClient({ initialTestimonials }: Tes
                 </div>
 
                 {/* Quote */}
-                <p className="text-gray-300 text-xs leading-relaxed font-sans italic">
+                <p className="text-text-secondary text-xs leading-relaxed font-sans font-medium italic">
                   "{testimonial.quote}"
                 </p>
 
                 {/* Client info */}
-                <div className="flex items-center gap-2.5 pt-2 border-t border-white/5">
-                  <div className="w-7 h-7 rounded-full bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 shrink-0">
-                    <User className="w-4 h-4" />
+                <div className="flex items-center gap-2.5 pt-3 border-t-[2px] border-black">
+                  <div className="w-7 h-7 rounded-full bg-accent-light border-[1.5px] border-black flex items-center justify-center text-accent shrink-0 shadow-[1px_1px_0px_0px_#000000]">
+                    <User className="w-4 h-4 text-accent" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-white text-xs font-sans">
+                    <h4 className="font-bold text-text-primary text-xs font-sans">
                       {testimonial.clientName}
                     </h4>
-                    <p className="text-gray-500 text-[10px] font-mono mt-0.5">
+                    <p className="text-text-muted text-[10px] font-mono font-bold mt-0.5">
                       {testimonial.clientTitle}
                     </p>
                   </div>
@@ -335,17 +332,17 @@ export default function TestimonialsDashboardClient({ initialTestimonials }: Tes
               </div>
 
               {/* Actions */}
-              <div className="flex justify-end gap-1.5 border-t border-white/5 pt-4">
+              <div className="flex justify-end gap-2 border-t-[2px] border-black pt-4">
                 <button
                   onClick={() => handleStartEdit(testimonial)}
-                  className="p-2 rounded-lg border border-white/5 bg-white/5 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-lg border-[2px] border-black bg-bg text-text-primary hover:bg-surface-muted transition-colors cursor-pointer shadow-[2px_2px_0px_0px_#000000]"
                   title="Edit"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleDelete(testimonial.id)}
-                  className="p-2 rounded-lg border border-red-500/10 bg-red-500/5 text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg border-[2px] border-black bg-red-500/10 text-red-500 hover:bg-red-500/20 transition-colors cursor-pointer shadow-[2px_2px_0px_0px_#000000]"
                   title="Delete"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import React, { useState, useEffect, useTransition } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { logoutAdmin } from '@/app/actions/auth';
@@ -15,7 +15,10 @@ import {
   LogOut,
   Menu,
   X,
-  ExternalLink
+  ExternalLink,
+  Calendar,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -23,6 +26,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+
+  // Read theme on load
+  useEffect(() => {
+    const isDark = document.documentElement.classList.contains('dark');
+    setTheme(isDark ? 'dark' : 'light');
+  }, []);
+
+  // Theme toggle handler
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
 
   // If we are on the login page, we don't want to show the sidebar/topbar
   if (pathname?.startsWith('/admin/login')) {
@@ -32,6 +54,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const navItems = [
     { name: 'Overview', href: '/admin', icon: LayoutDashboard },
     { name: 'Leads Inbox', href: '/admin/leads', icon: Inbox },
+    { name: 'Consultations', href: '/admin/consultations', icon: Calendar },
     { name: 'Projects CMS', href: '/admin/projects', icon: Briefcase },
     { name: 'Founders CMS', href: '/admin/founders', icon: Users },
     { name: 'Services CMS', href: '/admin/services', icon: Wrench },
@@ -48,46 +71,54 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-gray-100 flex flex-col font-sans">
-      {/* Background gradients for consistent premium feel */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-600/5 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-bg text-text-primary flex flex-col font-sans transition-colors duration-200">
+      {/* Grid background matching front page */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none -z-10" />
 
       {/* Top Header */}
-      <header className="sticky top-0 z-40 bg-[#0d1527]/80 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-surface border-b-[3.5px] border-black px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 rounded-lg border border-white/10 text-gray-400 hover:text-white hover:bg-white/5 md:hidden"
+            className="p-1.5 rounded-lg border-[2px] border-black text-text-primary bg-surface-muted hover:bg-accent-secondary hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] transition-all md:hidden cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-white tracking-tight">
-              Deep<span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400">Stack</span>
+            <span className="font-display font-black text-xl tracking-tight text-text-primary">
+              DeepStack<span className="text-accent">.</span>
             </span>
-            <span className="px-2 py-0.5 rounded border border-violet-500/20 bg-violet-500/10 text-violet-400 text-[10px] font-mono uppercase tracking-wider font-semibold">
+            <span className="px-2 py-0.5 rounded-lg border-[1.5px] border-black bg-accent-secondary text-black text-[9px] font-mono uppercase tracking-wider font-extrabold shadow-[1.5px_1.5px_0px_0px_#000000]">
               Admin
             </span>
           </div>
         </div>
 
         <div className="flex items-center gap-4">
+          {/* Theme switcher */}
+          <button
+            onClick={handleToggleTheme}
+            className="p-2 border-[2px] border-black rounded-xl bg-surface hover:bg-surface-muted shadow-[2px_2px_0px_0px_#000000] hover:translate-x-[-1.5px] hover:translate-y-[-1.5px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[1px_1px_0px_0px_#000000] transition-all cursor-pointer"
+            aria-label="Toggle Theme"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-accent-secondary" /> : <Moon className="w-4 h-4 text-accent" />}
+          </button>
+
           <Link
             href="/"
             target="_blank"
-            className="hidden sm:flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors py-1.5 px-3 rounded-lg border border-white/5 bg-white/5"
+            className="hidden sm:flex items-center gap-1.5 text-xs font-mono font-black text-text-primary py-2 px-3 rounded-xl border-[2px] border-black bg-surface hover:bg-accent-secondary hover:translate-x-[-1.5px] hover:translate-y-[-1.5px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2px_2px_0px_0px_#000000] transition-all"
           >
             <span>View Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
-          <div className="h-5 w-px bg-white/10 hidden sm:block" />
+          <div className="h-6 w-[2.5px] bg-black hidden sm:block" />
           <button
             onClick={handleLogout}
             disabled={isPending}
-            className="flex items-center gap-2 text-xs font-semibold text-red-400 hover:text-red-300 transition-colors py-1.5 px-3 rounded-lg border border-red-500/10 hover:bg-red-500/5 cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 text-xs font-mono font-black text-white py-2 px-3 rounded-xl border-[2px] border-black bg-red-500 hover:translate-x-[-1.5px] hover:translate-y-[-1.5px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2px_2px_0px_0px_#000000] transition-all cursor-pointer disabled:opacity-50"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-3.5 h-3.5 text-white" />
             <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
@@ -95,8 +126,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       <div className="flex-1 flex relative">
         {/* Left Sidebar (Desktop) */}
-        <aside className="hidden md:flex flex-col w-64 bg-[#070b16]/60 border-r border-white/5 p-4 shrink-0">
-          <nav className="space-y-1 flex-1">
+        <aside className="hidden md:flex flex-col w-64 bg-surface border-r-[3.5px] border-black p-4 shrink-0">
+          <nav className="space-y-2.5 flex-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
@@ -104,21 +135,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-mono font-bold transition-all duration-150 border-[2.5px] ${
                     isActive
-                      ? 'bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border-l-2 border-violet-500 text-white shadow-inner shadow-violet-500/5'
-                      : 'text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent'
+                      ? 'bg-accent-secondary text-black border-black shadow-[3px_3px_0px_0px_#000000] translate-x-[-1px] translate-y-[-1px]'
+                      : 'text-text-secondary border-transparent hover:text-text-primary hover:bg-surface-muted hover:border-black hover:shadow-[2px_2px_0px_0px_#000000]'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-violet-400' : 'text-gray-400'}`} />
+                  <Icon className="w-4 h-4 flex-shrink-0" />
                   <span>{item.name}</span>
                 </Link>
               );
             })}
           </nav>
-          <div className="border-t border-white/5 pt-4 text-center">
-            <p className="text-[10px] text-gray-500 font-mono">
-              DeepStack Engine v2026.1
+          <div className="border-t-[2.5px] border-black pt-4 text-center">
+            <p className="text-[10px] text-text-muted font-mono font-bold uppercase tracking-wider">
+              DeepStack Engine v2026
             </p>
           </div>
         </aside>
@@ -132,20 +163,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               onClick={() => setMobileMenuOpen(false)}
             />
             {/* Drawer */}
-            <nav className="relative w-64 bg-[#070b16] border-r border-white/5 p-4 flex flex-col justify-between z-10">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-bold text-white">DeepStack</span>
-                  </div>
+            <nav className="relative w-64 bg-surface border-r-[3.5px] border-black p-4 flex flex-col justify-between z-10">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between border-b-[2.5px] border-black pb-4">
+                  <span className="font-display font-black text-lg text-text-primary">DeepStack</span>
                   <button
                     onClick={() => setMobileMenuOpen(false)}
-                    className="p-1 rounded border border-white/10 text-gray-400"
+                    className="p-1.5 rounded-lg border-[2px] border-black text-text-primary bg-surface-muted hover:bg-accent-secondary cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-2.5">
                   {navItems.map((item) => {
                     const Icon = item.icon;
                     const isActive = pathname === item.href;
@@ -154,26 +183,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         key={item.name}
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-mono font-bold transition-all duration-150 border-[2.5px] ${
                           isActive
-                            ? 'bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border-l-2 border-violet-500 text-white shadow-inner shadow-violet-500/5'
-                            : 'text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent'
+                            ? 'bg-accent-secondary text-black border-black shadow-[3px_3px_0px_0px_#000000] translate-x-[-1px] translate-y-[-1px]'
+                            : 'text-text-secondary border-transparent hover:text-text-primary hover:bg-surface-muted hover:border-black hover:shadow-[2px_2px_0px_0px_#000000]'
                         }`}
                       >
-                        <Icon className={`w-4 h-4 ${isActive ? 'text-violet-400' : 'text-gray-400'}`} />
+                        <Icon className="w-4 h-4 flex-shrink-0" />
                         <span>{item.name}</span>
                       </Link>
                     );
                   })}
                 </div>
               </div>
-              <div className="border-t border-white/5 pt-4">
+              <div className="border-t-[2.5px] border-black pt-4">
                 <button
                   onClick={handleLogout}
                   disabled={isPending}
-                  className="w-full flex items-center justify-center gap-2 text-xs font-semibold text-red-400 hover:text-red-300 py-2.5 rounded-lg border border-red-500/10 bg-red-500/5"
+                  className="w-full flex items-center justify-center gap-2 text-xs font-mono font-black text-white py-2.5 rounded-xl border-[2px] border-black bg-red-500 hover:translate-x-[-1.5px] hover:translate-y-[-1.5px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2px_2px_0px_0px_#000000] transition-all cursor-pointer"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-4 h-4 text-white" />
                   <span>Logout Admin</span>
                 </button>
               </div>

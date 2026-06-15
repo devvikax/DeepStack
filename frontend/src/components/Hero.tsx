@@ -113,13 +113,9 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
   return (
     <section
       id="hero"
-      className="relative min-h-[95vh] pt-32 pb-16 flex flex-col justify-between bg-bg bg-grid-pattern relative overflow-hidden"
+      className="relative min-h-[95vh] pt-32 pb-16 flex flex-col justify-between bg-bg bg-grid-pattern overflow-hidden"
     >
-      {/* Background Gradients */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-accent-light/40 blur-[120px] pointer-events-none -z-10" />
-      <div className="absolute bottom-20 left-0 w-[400px] h-[400px] rounded-full bg-accent-secondary/5 blur-[100px] pointer-events-none -z-10" />
-
-      {/* Floating particles - Max 8, GPU accelerated, slow drift */}
+      {/* Floating particles - slow drift */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
         {[...Array(8)].map((_, i) => {
           const size = i % 2 === 0 ? 'w-2 h-2' : 'w-3.5 h-3.5';
@@ -138,7 +134,7 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
           return (
             <div
               key={i}
-              className={`absolute ${size} rounded-full bg-accent/10 transition-transform ${animClass}`}
+              className={`absolute ${size} rounded-full bg-accent/20 border border-black transition-transform ${animClass}`}
               style={{
                 top,
                 left,
@@ -155,17 +151,17 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
         <div className="lg:col-span-7 flex flex-col gap-6 select-none">
           {/* Availability Badge */}
           {(availabilityOpen !== undefined ? availabilityOpen : siteConfig.availability.isOpen) && (
-            <div className="self-start flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 border border-success/20 text-success text-[11px] font-semibold tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
+            <div className="self-start flex items-center gap-2 px-3 py-1.5 border-[2.5px] border-black rounded-lg bg-success/20 text-text-primary text-[10px] font-extrabold uppercase font-mono shadow-[2.5px_2.5px_0px_0px_#000000]">
+              <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse border border-black" />
               <span>{availabilityBadge || siteConfig.availability.statusText}</span>
             </div>
           )}
 
           {(!heroTitle || heroTitle === 'We Build AI-Powered Software That Works in the Real World') ? (
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-[1.15] tracking-tight">
+            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-[1.15] tracking-tight">
               We Build AI-Powered
               <br />
-              <span className="relative">
+              <span className="relative inline-block mt-2">
                 <span className="gradient-text">{currentText}</span>
                 <span className="terminal-cursor text-accent" />
               </span>
@@ -173,12 +169,12 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
               That Works in the Real World
             </h1>
           ) : (
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-[1.15] tracking-tight">
+            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-text-primary leading-[1.15] tracking-tight">
               {heroTitle}
             </h1>
           )}
 
-          <p className="font-sans text-lg text-text-secondary leading-relaxed max-w-[580px]">
+          <p className="font-sans text-base sm:text-lg text-text-secondary leading-relaxed max-w-[580px] font-medium">
             {heroSub || "DeepStack Technologies is a software engineering and AI solutions company. We design, build, and scale SaaS products, business websites, automation systems, and intelligent applications — from prototype to production."}
           </p>
 
@@ -186,7 +182,7 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
             <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, '#contact')}
-              className="flex items-center gap-2 px-6 py-3.5 rounded-lg bg-accent text-white font-sans text-[15px] font-semibold shadow-sm hover:opacity-95 transition-all duration-200 hover:shadow-md active:scale-[0.98] gradient-bg"
+              className="flex items-center gap-2 px-6 py-3.5 border-[3px] border-black rounded-xl bg-accent text-white font-mono text-xs uppercase font-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#000000] transition-all"
             >
               <span>Start a Project</span>
               <ArrowRight className="w-4 h-4" />
@@ -195,7 +191,7 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
             <a
               href="#projects"
               onClick={(e) => handleScrollTo(e, '#projects')}
-              className="flex items-center gap-1.5 px-6 py-3.5 rounded-lg border border-border bg-surface/40 backdrop-blur-sm text-text-secondary font-sans text-[15px] font-semibold hover:bg-surface-muted hover:text-text-primary transition-all duration-200 active:scale-[0.98] shadow-xs"
+              className="flex items-center gap-1.5 px-6 py-3.5 border-[3px] border-black rounded-xl bg-surface text-text-primary font-mono text-xs uppercase font-black shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#000000] transition-all"
             >
               <span>See Our Work</span>
             </a>
@@ -204,20 +200,20 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
 
         {/* Right Column: Code Terminal animation */}
         <div className="lg:col-span-5 w-full flex justify-center">
-          <div className="w-full max-w-[480px] rounded-xl border border-border bg-[#0B0F19] shadow-card relative overflow-hidden select-none">
+          <div className="w-full max-w-[480px] rounded-2xl border-[3.5px] border-black bg-surface shadow-neo relative overflow-hidden select-none">
             {/* Terminal Top Bar */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#131B2E] border-b border-border/20">
+            <div className="flex items-center justify-between px-4 py-3 bg-surface-muted border-b-[3px] border-black">
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-[#EF4444]" />
-                <span className="w-3 h-3 rounded-full bg-[#F59E0B]" />
-                <span className="w-3 h-3 rounded-full bg-[#10B981]" />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#EF4444] border border-black" />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#F59E0B] border border-black" />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#10B981] border border-black" />
               </div>
-              <span className="font-mono text-xs text-text-muted/70">deepstack-solver.py</span>
+              <span className="font-mono text-xs text-text-primary font-bold">deepstack-solver.py</span>
               <div className="w-8" />
             </div>
 
             {/* Terminal Body */}
-            <div className="p-5 font-mono text-[13px] leading-relaxed text-[#D8E3F8] min-h-[260px] flex flex-col justify-between">
+            <div className="p-5 font-mono text-[13px] leading-relaxed text-text-primary min-h-[260px] flex flex-col justify-between">
               <div>
                 {terminalLines.map((line, idx) => (
                   <div key={idx} className={line === '' ? 'h-4' : ''}>
@@ -230,14 +226,14 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
                 ))}
                 {/* Typing cursor if printing */}
                 {terminalLines.length < terminalCode.length && (
-                  <span className="terminal-cursor text-[#D8E3F8]/80 text-[10px] w-1.5 h-3.5" />
+                  <span className="terminal-cursor text-text-primary text-[10px] w-1.5 h-3.5" />
                 )}
               </div>
 
-              {/* Fake Execution Status */}
+              {/* Execution Status */}
               {terminalLines.length === terminalCode.length && (
-                <div className="mt-4 pt-4 border-t border-border/10 text-success text-[12px] flex items-center gap-2 animate-pulse">
-                  <Check className="w-4 h-4" />
+                <div className="mt-4 pt-4 border-t-[2px] border-black text-success text-[12px] font-bold flex items-center gap-2 animate-pulse">
+                  <Check className="w-4 h-4 text-success stroke-[3]" />
                   <span>Agent running: deepstack-solver is active</span>
                 </div>
               )}
@@ -247,31 +243,31 @@ export default function Hero({ heroTitle, heroSub, availabilityOpen, availabilit
       </div>
 
       {/* Social proof strip below fold */}
-      <div className="w-full border-t border-b border-border/60 bg-surface/30 py-6 backdrop-blur-md mt-12 select-none">
+      <div className="w-full border-y-[3.5px] border-black bg-surface py-6 mt-12 select-none">
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-sans text-xs font-semibold text-text-muted uppercase tracking-wider">
+          <span className="font-mono text-xs font-black text-text-primary uppercase tracking-wider">
             Trusted by founders building in:
           </span>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
             {/* FinTech */}
-            <div className="flex items-center gap-1.5 text-text-secondary">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 border-[2px] border-black rounded-lg bg-surface-muted text-text-primary shadow-[2px_2px_0px_0px_#000000]">
               <DollarSign className="w-4 h-4 text-accent" />
-              <span className="font-sans text-sm font-semibold tracking-tight">FinTech</span>
+              <span className="font-mono text-xs uppercase font-extrabold tracking-wide">FinTech</span>
             </div>
             {/* EdTech */}
-            <div className="flex items-center gap-1.5 text-text-secondary">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 border-[2px] border-black rounded-lg bg-surface-muted text-text-primary shadow-[2px_2px_0px_0px_#000000]">
               <BookOpen className="w-4 h-4 text-accent" />
-              <span className="font-sans text-sm font-semibold tracking-tight">EdTech</span>
+              <span className="font-mono text-xs uppercase font-extrabold tracking-wide">EdTech</span>
             </div>
             {/* HealthTech */}
-            <div className="flex items-center gap-1.5 text-text-secondary">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 border-[2px] border-black rounded-lg bg-surface-muted text-text-primary shadow-[2px_2px_0px_0px_#000000]">
               <Activity className="w-4 h-4 text-accent" />
-              <span className="font-sans text-sm font-semibold tracking-tight">HealthTech</span>
+              <span className="font-mono text-xs uppercase font-extrabold tracking-wide">HealthTech</span>
             </div>
             {/* E-Commerce */}
-            <div className="flex items-center gap-1.5 text-text-secondary">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 border-[2px] border-black rounded-lg bg-surface-muted text-text-primary shadow-[2px_2px_0px_0px_#000000]">
               <ShoppingCart className="w-4 h-4 text-accent" />
-              <span className="font-sans text-sm font-semibold tracking-tight">E-Commerce</span>
+              <span className="font-mono text-xs uppercase font-extrabold tracking-wide">E-Commerce</span>
             </div>
           </div>
         </div>

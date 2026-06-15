@@ -145,4 +145,21 @@ model Consultation {
   internalNotes String?
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
+  emailLogs     EmailLog[]
+}
+
+model EmailLog {
+  id             String        @id @default(uuid())
+  emailType      String        // "REQUEST_RECEIVED", "ADMIN_NOTIFICATION", "MEETING_APPROVED", "MEETING_REJECTED"
+  recipient      String
+  subject        String
+  body           String        @db.Text
+  status         String        @default("Pending") // "Pending", "Sent", "Failed", "Retried"
+  sentAt         DateTime?
+  consultationId String?
+  consultation   Consultation? @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+  errorDetails   String?       @db.Text
+  attempts       Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }

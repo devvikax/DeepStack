@@ -14,12 +14,13 @@ function LoginForm() {
 
   return (
     <div className="relative group">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur-md opacity-25 group-hover:opacity-40 transition duration-1000" />
-      <div className="relative bg-[#0d1527]/80 backdrop-blur-xl border border-white/5 rounded-2xl p-8 shadow-2xl">
+      {/* Brutalist opaque offset shadow */}
+      <div className="absolute inset-0 bg-black border-[3px] border-black rounded-2xl translate-x-3 translate-y-3 dark:bg-accent -z-10 animate-float-1" />
+      <div className="relative bg-surface border-[3px] border-black rounded-2xl p-8 shadow-sm">
         <form action={formAction} className="space-y-6">
           <input type="hidden" name="callbackUrl" value={callbackUrl} />
           {state?.error && (
-            <div className="flex items-start gap-2.5 p-3 rounded-lg border border-red-500/20 bg-red-500/5 text-red-400 text-sm font-sans">
+            <div className="flex items-start gap-2.5 p-3.5 rounded-xl border-[2.5px] border-black bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-mono font-bold shadow-[2px_2px_0px_0px_#000000]">
               <Terminal className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{state.error}</span>
             </div>
@@ -28,7 +29,7 @@ function LoginForm() {
           <div className="space-y-2">
             <label
               htmlFor="username"
-              className="block text-xs font-semibold text-gray-300 uppercase tracking-wider font-sans"
+              className="block text-xs font-bold text-text-primary uppercase tracking-wider font-sans"
             >
               Username
             </label>
@@ -38,14 +39,15 @@ function LoginForm() {
               type="text"
               required
               placeholder="admin"
-              className="w-full px-4 py-3 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-500 font-sans focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+              suppressHydrationWarning
+              className="w-full px-4 py-3 bg-surface-muted border-[2.5px] border-black rounded-xl text-text-primary placeholder-text-muted font-sans font-semibold focus:outline-none focus:bg-surface focus:shadow-[3px_3px_0px_0px_var(--accent)] transition-all duration-200"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="password"
-              className="block text-xs font-semibold text-gray-300 uppercase tracking-wider font-sans"
+              className="block text-xs font-bold text-text-primary uppercase tracking-wider font-sans"
             >
               Password
             </label>
@@ -55,14 +57,16 @@ function LoginForm() {
               type="password"
               required
               placeholder="••••••••••••"
-              className="w-full px-4 py-3 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-500 font-sans focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 transition-all duration-200"
+              suppressHydrationWarning
+              className="w-full px-4 py-3 bg-surface-muted border-[2.5px] border-black rounded-xl text-text-primary placeholder-text-muted font-sans font-semibold focus:outline-none focus:bg-surface focus:shadow-[3px_3px_0px_0px_var(--accent)] transition-all duration-200"
             />
           </div>
 
           <button
             type="submit"
             disabled={isPending}
-            className="w-full relative group/btn overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:from-violet-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+            suppressHydrationWarning
+            className="w-full relative overflow-hidden rounded-xl border-[2.5px] border-black bg-accent px-4 py-3.5 text-sm font-mono font-black text-white shadow-[3px_3px_0px_0px_#000000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
           >
             {isPending ? (
               <>
@@ -72,7 +76,7 @@ function LoginForm() {
             ) : (
               <>
                 <span>Decrypt & Enter</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                <ArrowRight className="w-4 h-4 text-white" />
               </>
             )}
           </button>
@@ -84,31 +88,34 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-[#030712] flex items-center justify-center relative overflow-hidden px-4">
+    <div className="min-h-screen bg-bg flex items-center justify-center relative overflow-hidden px-4">
+      {/* Grid background */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none -z-10" />
+
       {/* Background gradients for ambient premium glow */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-indigo-600/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-md">
         {/* Branding header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-mono mb-4">
-            <Shield className="w-3.5 h-3.5" />
+        <div className="text-center mb-8 flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 border-[2.5px] border-black bg-accent-secondary text-black text-xs font-mono font-extrabold rounded-lg shadow-[2.5px_2.5px_0px_0px_#000000] mb-5">
+            <Shield className="w-4 h-4" />
             <span>Secure Terminal Access</span>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white mb-2 font-sans">
-            Deep<span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400">Stack</span>
+          <h1 className="text-3xl font-black tracking-tight text-text-primary mb-2 font-display">
+            DeepStack<span className="text-accent">.</span>
           </h1>
-          <p className="text-gray-400 text-sm font-sans">
+          <p className="text-text-secondary font-semibold text-sm font-sans">
             Control center for DeepStack Technologies platform
           </p>
         </div>
 
-        {/* Glassmorphic Form Card wrapped in Suspense */}
+        {/* Form Card wrapped in Suspense */}
         <Suspense fallback={
-          <div className="bg-[#0d1527]/80 backdrop-blur-xl border border-white/5 rounded-2xl p-8 shadow-2xl flex flex-col items-center justify-center min-h-[300px]">
-            <span className="w-8 h-8 rounded-full border-2 border-violet-500/20 border-t-violet-500 animate-spin mb-4" />
-            <span className="text-gray-400 text-sm font-mono animate-pulse">Initializing Security Decryption...</span>
+          <div className="bg-surface border-[3px] border-black rounded-2xl p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center justify-center min-h-[300px]">
+            <span className="w-8 h-8 rounded-full border-2 border-accent/20 border-t-accent animate-spin mb-4" />
+            <span className="text-text-secondary text-sm font-mono font-bold animate-pulse">Initializing Security Decryption...</span>
           </div>
         }>
           <LoginForm />

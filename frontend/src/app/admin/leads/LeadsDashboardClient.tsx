@@ -12,7 +12,6 @@ import {
   Clock, 
   Calendar,
   Save,
-  CheckCircle,
   Building,
   DollarSign
 } from 'lucide-react';
@@ -139,17 +138,17 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
   const getStatusBadgeClass = (status: string) => {
     switch (status) {
       case 'NEW':
-        return 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
+        return 'bg-blue-500 text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'CONTACTED':
-        return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
+        return 'bg-accent-secondary text-black border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'PROPOSAL_SENT':
-        return 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20';
+        return 'bg-accent text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'WON':
-        return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+        return 'bg-success text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'LOST':
-        return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
+        return 'bg-red-500 text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       default:
-        return 'bg-gray-500/10 text-gray-400 border border-gray-500/20';
+        return 'bg-surface-muted text-text-primary border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
     }
   };
 
@@ -158,17 +157,17 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
       {/* Top action section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white font-sans">
+          <h1 className="text-2xl font-black tracking-tight text-text-primary font-display">
             Inbound Leads Inbox
           </h1>
-          <p className="text-gray-400 text-sm font-sans mt-1">
+          <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
             Persisted contacts, project inquiries, and sales lifecycle tracking.
           </p>
         </div>
         <button
           onClick={exportToCSV}
           disabled={filteredLeads.length === 0}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-400 text-xs font-semibold cursor-pointer transition-all disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-[2.5px] border-black bg-surface text-text-primary font-mono text-xs font-black hover:bg-accent-secondary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2.5px_2.5px_0px_0px_#000000] transition-all cursor-pointer disabled:opacity-50"
         >
           <FileSpreadsheet className="w-4 h-4" />
           <span>Export CSV</span>
@@ -176,25 +175,25 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
       </div>
 
       {/* Filters & Search */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 bg-[#0d1527]/50 border border-white/5 p-4 rounded-2xl backdrop-blur-md">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 bg-surface border-[3px] border-black p-4 rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)]">
         {/* Search */}
         <div className="sm:col-span-8 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-primary" />
           <input
             type="text"
             placeholder="Search by name, email, company, or details..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-500 text-xs focus:outline-none focus:border-violet-500 transition-all font-sans"
+            className="w-full pl-10 pr-4 py-2.5 bg-surface-muted text-text-primary placeholder-text-muted border-[2px] border-black rounded-xl text-xs font-semibold focus:outline-none focus:bg-surface focus:shadow-[2px_2px_0px_0px_var(--accent)] transition-all font-sans"
           />
         </div>
 
         {/* Status Filter */}
-        <div className="sm:col-span-4">
+        <div className="sm:col-span-4 relative">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full px-4 py-2.5 bg-[#070b16] border border-white/10 rounded-xl text-white text-xs focus:outline-none focus:border-violet-500 transition-all font-sans"
+            className="w-full px-4 py-2.5 bg-surface-muted text-text-primary border-[2px] border-black rounded-xl text-xs font-semibold focus:outline-none focus:bg-surface focus:shadow-[2px_2px_0px_0px_var(--accent)] transition-all font-sans appearance-none cursor-pointer"
           >
             <option value="ALL">All Statuses</option>
             <option value="NEW">New Inquiries</option>
@@ -203,15 +202,18 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
             <option value="WON">Won (Client)</option>
             <option value="LOST">Lost / Archived</option>
           </select>
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-text-primary">
+            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+          </div>
         </div>
       </div>
 
       {/* Table Card */}
-      <div className="bg-[#0d1527]/40 border border-white/5 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-surface border-[3.5px] border-black rounded-2xl overflow-hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_var(--accent)]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/5 bg-[#070b16]/40 text-gray-400 text-[10px] uppercase font-bold tracking-wider font-mono">
+              <tr className="border-b-[2.5px] border-black bg-surface-muted text-text-primary text-[10px] uppercase font-black tracking-wider font-mono">
                 <th className="py-4 px-6">Source Date</th>
                 <th className="py-4 px-6">Prospect</th>
                 <th className="py-4 px-6">Service & Budget</th>
@@ -219,10 +221,10 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
                 <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 font-sans text-xs">
+            <tbody className="divide-y-[1.5px] divide-black font-sans text-xs text-text-secondary">
               {filteredLeads.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-gray-500 font-sans">
+                  <td colSpan={5} className="py-12 text-center text-text-muted font-bold font-sans">
                     No leads found matching your criteria.
                   </td>
                 </tr>
@@ -235,55 +237,60 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
                   return (
                     <React.Fragment key={lead.id}>
                       {/* Main Lead Row */}
-                      <tr className="hover:bg-white/5 transition-colors group">
-                        <td className="py-4 px-6 text-gray-400">
-                          <div className="flex items-center gap-1.5 font-mono text-[11px]">
-                            <Calendar className="w-3.5 h-3.5 text-gray-500" />
+                      <tr className="hover:bg-surface-muted transition-colors group">
+                        <td className="py-4 px-6 text-text-primary">
+                          <div className="flex items-center gap-1.5 font-mono font-bold text-[11px]">
+                            <Calendar className="w-3.5 h-3.5 text-text-muted" />
                             <span>{new Date(lead.createdAt).toLocaleDateString()}</span>
                           </div>
                         </td>
                         <td className="py-4 px-6">
-                          <div className="font-bold text-white text-sm">{lead.name}</div>
-                          <div className="text-gray-400 font-mono text-[11px] mt-0.5">{lead.email}</div>
+                          <div className="font-mono font-black text-text-primary text-sm">{lead.name}</div>
+                          <div className="text-text-muted font-mono font-semibold text-[11px] mt-0.5">{lead.email}</div>
                           {lead.company && (
-                            <div className="flex items-center gap-1 text-[10px] text-violet-400 mt-1 font-semibold">
-                              <Building className="w-3 h-3" />
+                            <div className="flex items-center gap-1 text-[10px] text-accent mt-1.5 font-bold">
+                              <Building className="w-3.5 h-3.5" />
                               <span>{lead.company}</span>
                             </div>
                           )}
                         </td>
                         <td className="py-4 px-6">
-                          <div className="text-gray-200 font-semibold">{lead.interest}</div>
-                          <div className="flex items-center gap-0.5 text-emerald-400 mt-1 font-semibold">
+                          <div className="text-text-primary font-bold">{lead.interest}</div>
+                          <div className="flex items-center gap-0.5 text-success mt-1.5 font-black font-mono">
                             <DollarSign className="w-3.5 h-3.5" />
                             <span>{lead.budget}</span>
                           </div>
                         </td>
                         <td className="py-4 px-6">
-                          <select
-                            value={lead.status}
-                            onChange={(e) => handleStatusChange(lead.id, e.target.value)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold focus:outline-none cursor-pointer ${getStatusBadgeClass(lead.status)}`}
-                          >
-                            <option value="NEW" className="bg-[#0d1527] text-blue-400">New</option>
-                            <option value="CONTACTED" className="bg-[#0d1527] text-amber-400">Contacted</option>
-                            <option value="PROPOSAL_SENT" className="bg-[#0d1527] text-indigo-400">Proposal</option>
-                            <option value="WON" className="bg-[#0d1527] text-emerald-400">Won</option>
-                            <option value="LOST" className="bg-[#0d1527] text-rose-400">Lost</option>
-                          </select>
+                          <div className="relative inline-block w-40">
+                            <select
+                              value={lead.status}
+                              onChange={(e) => handleStatusChange(lead.id, e.target.value)}
+                              className={`w-full px-3 py-1.5 border-[1.5px] border-black rounded-lg text-xs font-mono font-black uppercase focus:outline-none cursor-pointer appearance-none ${getStatusBadgeClass(lead.status)}`}
+                            >
+                              <option value="NEW" className="bg-surface text-text-primary">New</option>
+                              <option value="CONTACTED" className="bg-surface text-text-primary">Contacted</option>
+                              <option value="PROPOSAL_SENT" className="bg-surface text-text-primary">Proposal</option>
+                              <option value="WON" className="bg-surface text-text-primary">Won</option>
+                              <option value="LOST" className="bg-surface text-text-primary">Lost</option>
+                            </select>
+                            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-current">
+                              <svg className="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                          </div>
                         </td>
                         <td className="py-4 px-6 text-right">
                           <div className="flex items-center justify-end gap-2">
                             <button
                               onClick={() => setExpandedLeadId(isExpanded ? null : lead.id)}
-                              className="p-2 rounded-lg border border-white/5 bg-white/5 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                              className="p-2 rounded-xl border-[2px] border-black bg-surface text-text-primary hover:bg-accent-secondary hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[0.5px_0.5px_0px_0px_#000000] shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer"
                               title="View inquiry message"
                             >
                               {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                             </button>
                             <button
                               onClick={() => handleDeleteLead(lead.id)}
-                              className="p-2 rounded-lg border border-red-500/10 bg-red-500/5 text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors cursor-pointer"
+                              className="p-2 rounded-xl border-[2px] border-black bg-red-500 text-white hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[0.5px_0.5px_0px_0px_#000000] shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer"
                               title="Delete Lead"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -295,15 +302,15 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
                       {/* Expandable Project Details & Internal Notes */}
                       {isExpanded && (
                         <tr>
-                          <td colSpan={5} className="py-4 px-8 bg-[#070b16]/30 border-b border-white/5">
+                          <td colSpan={5} className="py-5 px-8 bg-surface-muted/50 border-b-[2px] border-black">
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                               {/* Message Details */}
                               <div className="md:col-span-7 space-y-3">
-                                <div className="flex items-center gap-1.5 text-xs text-violet-400 font-semibold uppercase tracking-wider font-mono">
+                                <div className="flex items-center gap-1.5 text-xs text-accent font-black uppercase tracking-wider font-mono">
                                   <MessageSquare className="w-4 h-4" />
                                   <span>Client Project Message</span>
                                 </div>
-                                <div className="bg-[#070b16]/75 border border-white/5 rounded-xl p-4 text-gray-300 leading-relaxed font-sans text-xs whitespace-pre-wrap">
+                                <div className="bg-surface border-[2px] border-black rounded-xl p-4 text-text-primary leading-relaxed font-sans text-xs whitespace-pre-wrap shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                                   {lead.message}
                                 </div>
                               </div>
@@ -311,14 +318,14 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
                               {/* Internal Operations Notes */}
                               <div className="md:col-span-5 space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <div className="flex items-center gap-1.5 text-xs text-amber-400 font-semibold uppercase tracking-wider font-mono">
+                                  <div className="flex items-center gap-1.5 text-xs text-text-primary font-black uppercase tracking-wider font-mono">
                                     <Clock className="w-4 h-4" />
                                     <span>Internal Operations Notes</span>
                                   </div>
                                   {hasUnsavedNotes && (
                                     <button
                                       onClick={() => handleSaveNotes(lead.id)}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[10px] font-bold hover:bg-amber-500/25 transition-all cursor-pointer"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-[1.5px] border-black bg-accent-secondary text-black text-[10px] font-black font-mono hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] shadow-[1px_1px_0px_0px_#000000] transition-all cursor-pointer"
                                     >
                                       <Save className="w-3.5 h-3.5" />
                                       <span>Save Notes</span>
@@ -331,7 +338,7 @@ export default function LeadsDashboardClient({ initialLeads }: LeadsDashboardCli
                                     onChange={(e) => handleNotesChange(lead.id, e.target.value)}
                                     placeholder="Add internal pipeline follow-up notes, proposal links, meeting action items..."
                                     rows={4}
-                                    className="w-full p-3 bg-[#070b16] border border-white/10 rounded-xl text-white placeholder-gray-600 text-xs focus:outline-none focus:border-amber-500 transition-all font-sans resize-none"
+                                    className="w-full p-3 bg-surface border-[2px] border-black rounded-xl text-text-primary placeholder-text-muted text-xs font-semibold focus:outline-none focus:shadow-[2px_2px_0px_0px_var(--accent)] transition-all font-sans resize-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
                                   />
                                 </div>
                               </div>

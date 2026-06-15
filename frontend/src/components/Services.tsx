@@ -55,20 +55,19 @@ export default function Services({ services }: ServicesProps) {
   };
 
   return (
-    <section id="services" className="py-24 bg-bg relative overflow-hidden select-none">
+    <section id="services" className="py-24 bg-bg border-b-[3.5px] border-black relative overflow-hidden select-none">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center gap-2 mb-16">
-          <span className="font-sans text-xs font-bold text-accent tracking-widest uppercase">
+        <div className="flex flex-col items-center text-center gap-3 mb-16">
+          <span className="font-mono text-[11px] font-black uppercase tracking-wider text-accent border-[2.5px] border-black px-3 py-1 bg-surface-muted rounded-lg shadow-[2px_2px_0px_0px_#000000]">
             Services
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+          <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-text-primary mt-2">
             What We Build
           </h2>
-          <p className="font-sans text-sm text-text-secondary max-w-[500px] mt-1">
+          <p className="font-sans text-sm text-text-secondary max-w-[500px] mt-1 font-semibold">
             From concept to cloud — we cover the full stack of modern software delivery.
           </p>
-          <div className="w-12 h-[3px] rounded-full bg-accent mt-2" />
         </div>
 
         {/* 3-Column Responsive Grid */}
@@ -78,45 +77,46 @@ export default function Services({ services }: ServicesProps) {
             return (
               <div
                 key={service.id}
-                className="p-8 rounded-xl border border-border bg-bg hover:shadow-card-hover transition-all duration-300 relative group flex flex-col justify-between min-h-[260px] gradient-border-hover"
+                className="p-8 border-[3px] border-black rounded-2xl bg-surface shadow-[4px_4px_0px_0px_#000000] hover:shadow-[6px_6px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 relative group flex flex-col justify-between min-h-[280px]"
               >
                 <div>
                   {/* Title & Badge */}
                   <div className="flex items-start justify-between gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-accent-light flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform duration-200">
+                    <div className="w-12 h-12 border-[2.5px] border-black rounded-lg bg-accent flex items-center justify-center text-white shadow-[2px_2px_0px_0px_#000000] group-hover:scale-105 transition-transform duration-200">
                       <IconComponent className="w-6 h-6" />
                     </div>
 
                     {service.mostRequested && (
-                      <span className="px-2 py-0.5 rounded-full bg-accent text-white text-[9px] font-bold uppercase tracking-wider shadow-xs">
+                      <span className="px-2.5 py-1 border-[2px] border-black rounded-lg bg-accent-secondary text-black text-[9px] font-extrabold uppercase tracking-wider shadow-[1.5px_1.5px_0px_0px_#000000]">
                         Most Requested
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-display font-bold text-base text-text-primary mb-3">
+                  <h3 className="font-display font-black text-base text-text-primary mb-3 uppercase tracking-wide">
                     {service.name}
                   </h3>
 
-                  <p className="font-sans text-xs text-text-secondary leading-relaxed mb-4">
+                  <p className="font-sans text-xs text-text-secondary leading-relaxed mb-4 font-semibold">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Card Bottom / Deliverable & CTA */}
-                <div className="mt-4 pt-4 border-t border-border/40 flex flex-col gap-3">
+                <div className="mt-4 pt-4 border-t-[2.5px] border-black flex flex-col gap-3">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-sans text-[10px] font-bold text-text-muted uppercase tracking-wider">
+                    <span className="font-mono text-[9px] font-black text-text-primary uppercase tracking-wider">
                       Deliverable:
                     </span>
-                    <span className="font-sans text-[11px] font-medium text-text-secondary truncate">
+                    <span className="font-mono text-[10px] font-bold text-text-secondary truncate">
                       {service.deliverable}
                     </span>
                   </div>
 
                   <button
+                    suppressHydrationWarning={true}
                     onClick={handleScrollToContact}
-                    className="flex items-center gap-1 text-xs font-semibold text-accent group-hover:text-accent-secondary hover:underline self-start transition-colors duration-200"
+                    className="flex items-center gap-1 text-xs font-black text-accent uppercase tracking-wide group hover:text-accent-secondary self-start transition-colors duration-200 cursor-pointer"
                   >
                     <span>Learn More</span>
                     <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-200" />

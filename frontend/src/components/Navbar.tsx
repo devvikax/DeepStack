@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 
 const navLinks = [
@@ -14,28 +14,32 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
 
-  // Handle scroll backdrop transition
+  // Read theme on load
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 60) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const isDark = document.documentElement.classList.contains('dark');
+    setTheme(isDark ? 'dark' : 'light');
   }, []);
+
+  // Theme toggle handler
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
 
   // Scroll spy using Intersection Observer
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '-30% 0px -60% 0px', // Trigger when section occupies the middle part of the viewport
+      rootMargin: '-30% 0px -60% 0px',
       threshold: 0,
     };
 
@@ -54,7 +58,6 @@ export default function Navbar() {
       if (el) observer.observe(el);
     });
 
-    // Handle home / hero section intersection
     const heroEl = document.querySelector('#hero');
     if (heroEl) observer.observe(heroEl);
 
@@ -70,7 +73,6 @@ export default function Navbar() {
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      // Update history hash without jump
       window.history.pushState(null, '', href);
     }
   };
@@ -78,17 +80,12 @@ export default function Navbar() {
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-surface/85 border-b border-border/60 py-4 backdrop-blur-[12px] shadow-sm'
-          : 'bg-transparent py-6 border-b border-transparent'
-      }`}
+      className="fixed top-4 left-4 right-4 z-50 max-w-[1200px] mx-auto bg-surface border-[3.5px] border-black rounded-2xl py-3 px-5 shadow-neo transition-all duration-300"
     >
-      <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between">
+      <div className="flex items-center justify-between">
         {/* Logo Section */}
         <a href="#hero" onClick={(e) => handleScrollTo(e, '#hero')} className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-lg shadow-sm gradient-bg group-hover:scale-105 transition-transform duration-200">
-            {/* SVG stacked layers icon */}
+          <div className="w-9 h-9 border-[3px] border-black rounded-lg bg-accent flex items-center justify-center text-white font-bold text-lg shadow-[2px_2px_0px_0px_#000000] group-hover:-translate-y-0.5 group-hover:shadow-[3px_3px_0px_0px_#000000] transition-all">
             <svg
               className="w-5 h-5 text-white"
               viewBox="0 0 24 24"
@@ -103,13 +100,13 @@ export default function Navbar() {
               <polyline points="2 12 12 17 22 12" />
             </svg>
           </div>
-          <span className="font-display font-bold text-lg tracking-tight text-text-primary group-hover:text-accent transition-colors duration-200">
+          <span className="font-display font-black text-xl tracking-tight text-text-primary group-hover:text-accent transition-colors duration-200">
             DeepStack<span className="text-accent">.</span>
           </span>
         </a>
 
         {/* Center Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
@@ -117,61 +114,81 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleScrollTo(e, link.href)}
-                className={`relative font-sans text-[15px] font-medium tracking-wide transition-colors duration-200 ${
-                  isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                className={`font-mono text-xs uppercase font-extrabold tracking-wider px-3 py-1.5 border-[2px] transition-all rounded-lg ${
+                  isActive
+                    ? 'bg-accent text-white border-black shadow-[2px_2px_0px_0px_#000000]'
+                    : 'border-transparent text-text-secondary hover:text-text-primary hover:border-black hover:bg-surface-muted hover:shadow-[2px_2px_0px_0px_#000000]'
                 }`}
               >
                 {link.name}
-                {/* Active Link Underline Slide-in/Slide-out */}
-                <span
-                  className={`absolute left-0 right-0 -bottom-1 h-[2px] bg-accent rounded-full transition-transform duration-300 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
               </a>
             );
           })}
         </div>
 
         {/* Right Action / Availability Badge */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden md:flex items-center gap-4">
           {/* Availability Badge */}
           {siteConfig.availability.isOpen && (
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-success/10 border border-success/20 text-success text-[11px] font-semibold tracking-wider uppercase">
-              <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse" />
+            <div className="flex items-center gap-2 px-3 py-1.5 border-[2.5px] border-black rounded-lg bg-success/20 text-text-primary text-[10px] font-extrabold uppercase font-mono shadow-[2px_2px_0px_0px_#000000]">
+              <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse border border-black" />
               <span>{siteConfig.availability.badgeText}</span>
             </div>
           )}
 
+          {/* Theme Switcher */}
+          <button
+            suppressHydrationWarning={true}
+            onClick={handleToggleTheme}
+            aria-label="Toggle Theme"
+            className="w-9 h-9 border-[2.5px] border-black rounded-lg bg-surface text-text-primary flex items-center justify-center shadow-[2px_2px_0px_0px_#000000] hover:bg-surface-muted active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000000] transition-all cursor-pointer"
+          >
+            {theme === 'dark' ? <Sun className="w-4.5 h-4.5 text-accent-secondary" /> : <Moon className="w-4.5 h-4.5 text-accent" />}
+          </button>
+
           <a
             href="#contact"
             onClick={(e) => handleScrollTo(e, '#contact')}
-            className="flex items-center gap-1.5 px-4.5 py-2 rounded-lg bg-accent text-white font-sans text-sm font-semibold hover:opacity-90 shadow-sm transition-all duration-200 hover:shadow-md active:scale-95 gradient-bg"
+            className="flex items-center gap-1.5 px-4 py-2 border-[2.5px] border-black rounded-lg bg-accent-secondary text-black font-mono text-xs font-black uppercase hover:-translate-y-0.5 shadow-[3px_3px_0px_0px_#000000] hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000000] transition-all"
           >
             <span>Get a Quote</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
 
-        {/* Mobile Menu Toggle Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? 'Close Menu' : 'Open Menu'}
-          className="md:hidden p-2 rounded-lg text-text-secondary hover:text-text-primary focus:outline-none"
-        >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Menu Action Group */}
+        <div className="flex md:hidden items-center gap-2">
+          {/* Theme Switcher Mobile */}
+          <button
+            suppressHydrationWarning={true}
+            onClick={handleToggleTheme}
+            aria-label="Toggle Theme"
+            className="w-9 h-9 border-[2.5px] border-black rounded-lg bg-surface text-text-primary flex items-center justify-center shadow-[2px_2px_0px_0px_#000000] hover:bg-surface-muted active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000000] transition-all cursor-pointer animate-in fade-in"
+          >
+            {theme === 'dark' ? <Sun className="w-4.5 h-4.5 text-accent-secondary" /> : <Moon className="w-4.5 h-4.5 text-accent" />}
+          </button>
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            suppressHydrationWarning={true}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close Menu' : 'Open Menu'}
+            className="p-1.5 border-[2.5px] border-black rounded-lg bg-surface text-text-primary shadow-[2px_2px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000000]"
+          >
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer Overlay */}
       {isOpen && (
-        <div className="md:hidden fixed top-[73px] left-0 right-0 bottom-0 bg-black/30 backdrop-blur-sm z-40 transition-opacity" onClick={() => setIsOpen(false)}>
+        <div className="md:hidden fixed top-[88px] left-4 right-4 bg-black/40 backdrop-blur-xs z-40 transition-opacity rounded-2xl" onClick={() => setIsOpen(false)}>
           {/* Mobile Drawer Panel */}
           <div
-            className="bg-surface border-b border-border/80 px-6 py-8 flex flex-col gap-6 shadow-lg animate-in slide-in-from-top duration-300"
+            className="bg-surface border-[3.5px] border-black rounded-2xl p-5 flex flex-col gap-5 shadow-neo animate-in slide-in-from-top duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.href.substring(1);
                 return (
@@ -179,8 +196,10 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={(e) => handleScrollTo(e, link.href)}
-                    className={`font-sans text-[16px] font-semibold py-2 transition-colors duration-200 ${
-                      isActive ? 'text-accent border-l-2 border-accent pl-3' : 'text-text-secondary hover:text-text-primary pl-3'
+                    className={`font-mono text-sm uppercase font-extrabold tracking-wider p-3 border-[2.5px] rounded-xl transition-all ${
+                      isActive
+                        ? 'bg-accent text-white border-black shadow-[3px_3px_0px_0px_#000000]'
+                        : 'border-transparent text-text-secondary hover:text-text-primary hover:border-black pl-3'
                     }`}
                   >
                     {link.name}
@@ -191,8 +210,8 @@ export default function Navbar() {
 
             {/* Availability Badge on Mobile Drawer */}
             {siteConfig.availability.isOpen && (
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-success/10 border border-success/20 text-success text-[12px] font-semibold">
-                <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse" />
+              <div className="flex items-center gap-2 p-3 border-[2.5px] border-black rounded-xl bg-success/20 text-text-primary text-xs font-extrabold uppercase font-mono shadow-[2px_2px_0px_0px_#000000]">
+                <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse border border-black" />
                 <span>{siteConfig.availability.badgeText}</span>
               </div>
             )}
@@ -200,7 +219,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, '#contact')}
-              className="w-full flex items-center justify-center gap-1.5 py-3.5 rounded-lg bg-accent text-white font-sans text-sm font-semibold hover:opacity-90 transition-all duration-200 gradient-bg"
+              className="w-full flex items-center justify-center gap-1.5 py-3 border-[2.5px] border-black rounded-xl bg-accent-secondary text-black font-mono text-sm font-black uppercase shadow-[3px_3px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000000] transition-all"
             >
               <span>Get a Quote</span>
               <ArrowUpRight className="w-4 h-4" />

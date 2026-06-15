@@ -24,30 +24,28 @@ function FounderAvatar({ name, initials, imagePath }: { name: string; initials: 
   }
 
   return (
-    <div className="relative w-24 h-24 rounded-full p-1 bg-border group-hover:bg-gradient-to-tr group-hover:from-accent group-hover:to-accent-secondary transition-all duration-300 shadow-sm">
-      <div className="w-full h-full rounded-full bg-surface flex items-center justify-center overflow-hidden relative">
-        {imagePath ? (
-          <img src={imagePath} alt={name} className="w-full h-full object-cover" />
-        ) : (
-          <>
-            <svg className="w-full h-full" viewBox="0 0 100 100" fill="none">
-              <defs>
-                <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor={fromColor} />
-                  <stop offset="100%" stopColor={toColor} />
-                </linearGradient>
-              </defs>
-              {/* Abstract geometric background shape */}
-              <circle cx="50" cy="50" r="50" fill={`url(#${gradientId})`} fillOpacity="0.15" />
-              <circle cx="50" cy="40" r="22" fill={`url(#${gradientId})`} />
-              <path d="M15 88C15 72 32 64 50 64C68 64 85 72 85 88" fill={`url(#${gradientId})`} />
-            </svg>
-            <span className="absolute font-display font-extrabold text-sm text-white select-none">
-              {initials}
-            </span>
-          </>
-        )}
-      </div>
+    <div className="relative w-24 h-24 rounded-full border-[3.5px] border-black bg-surface flex items-center justify-center overflow-hidden shadow-[3px_3px_0px_0px_#000000] group-hover:scale-105 transition-transform duration-200">
+      {imagePath ? (
+        <img src={imagePath} alt={name} className="w-full h-full object-cover" />
+      ) : (
+        <>
+          <svg className="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <defs>
+              <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor={fromColor} />
+                <stop offset="100%" stopColor={toColor} />
+              </linearGradient>
+            </defs>
+            {/* Abstract geometric background shape */}
+            <circle cx="50" cy="50" r="50" fill={`url(#${gradientId})`} fillOpacity="0.15" />
+            <circle cx="50" cy="40" r="22" fill={`url(#${gradientId})`} />
+            <path d="M15 88C15 72 32 64 50 64C68 64 85 72 85 88" fill={`url(#${gradientId})`} />
+          </svg>
+          <span className="absolute font-display font-black text-lg text-white select-none">
+            {initials}
+          </span>
+        </>
+      )}
     </div>
   );
 }
@@ -78,21 +76,18 @@ export default function Founders({ founders }: FoundersProps) {
   };
 
   return (
-    <section id="founders" className="py-24 bg-surface-muted relative overflow-hidden select-none">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent-light/20 blur-[150px] pointer-events-none -z-10" />
-
+    <section id="founders" className="py-24 bg-surface-muted border-b-[3.5px] border-black relative overflow-hidden select-none">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="flex flex-col items-center text-center gap-2 mb-16">
-          <span className="font-sans text-xs font-bold text-accent tracking-widest uppercase">
+        <div className="flex flex-col items-center text-center gap-3 mb-16">
+          <span className="font-mono text-[11px] font-black uppercase tracking-wider text-accent border-[2.5px] border-black px-3 py-1 bg-surface rounded-lg shadow-[2px_2px_0px_0px_#000000]">
             Meet the Team
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+          <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-text-primary mt-2">
             Five builders. One mission.
           </h2>
-          <div className="w-12 h-[3px] rounded-full bg-accent mt-1" />
         </div>
 
-        {/* Founders Cards Layout: Horizontal scroll on mobile, responsive flex-wrap grid on desktop */}
+        {/* Founders Cards Layout */}
         <div className="flex overflow-x-auto md:overflow-x-visible pb-8 md:pb-0 gap-6 md:grid md:grid-cols-5 no-scrollbar scroll-smooth snap-x snap-mandatory">
           {currentFounders.map((founder) => {
             const skillsArray = typeof founder.skills === 'string'
@@ -101,22 +96,21 @@ export default function Founders({ founders }: FoundersProps) {
             return (
               <div
                 key={founder.id}
-                className="flex-shrink-0 w-[280px] md:w-auto snap-center bg-bg rounded-xl border border-border p-6 flex flex-col items-center text-center justify-between hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 group"
+                className="flex-shrink-0 w-[280px] md:w-auto snap-center bg-surface border-[3.5px] border-black p-6 rounded-2xl flex flex-col items-center text-center justify-between shadow-neo hover:shadow-neo-hover hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 group"
               >
                 <div className="flex flex-col items-center gap-4">
-                  {/* Square layout but circle headshot with border gradient trigger */}
                   <FounderAvatar name={founder.name} initials={getInitials(founder.name)} imagePath={founder.imagePath} />
 
                   <div>
-                    <h3 className="font-display font-bold text-base text-text-primary group-hover:text-accent transition-colors duration-200">
+                    <h3 className="font-display font-black text-base text-text-primary group-hover:text-accent transition-colors duration-200 uppercase tracking-wide">
                       {founder.name}
                     </h3>
-                    <p className="font-sans text-xs font-semibold text-text-secondary mt-0.5">
+                    <p className="font-mono text-[10px] font-black uppercase tracking-wider text-text-secondary mt-1">
                       {founder.title}
                     </p>
                   </div>
 
-                  <p className="font-sans text-xs text-text-secondary leading-relaxed min-h-[50px] italic">
+                  <p className="font-sans text-xs text-text-secondary leading-relaxed min-h-[50px] font-semibold italic">
                     "{founder.oneLiner}"
                   </p>
                 </div>
@@ -127,16 +121,16 @@ export default function Founders({ founders }: FoundersProps) {
                     {skillsArray.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2 py-0.5 rounded-full bg-surface-muted border border-border/80 text-text-secondary text-[10px] font-medium"
+                        className="px-2.5 py-1 border-[2px] border-black rounded-lg bg-surface-muted text-text-primary font-mono text-[9px] font-bold shadow-[1.5px_1.5px_0px_0px_#000]"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
 
-                  {/* Footer block: LinkedIn and humanizing timestamp */}
-                  <div className="flex items-center justify-between border-t border-border/50 pt-4 mt-4 w-full">
-                    <span className="font-sans text-[10px] text-text-muted">
+                  {/* Footer block */}
+                  <div className="flex items-center justify-between border-t-[2px] border-black pt-4 mt-4 w-full">
+                    <span className="font-mono text-[9px] font-black uppercase text-text-muted">
                       {founder.yearsTogether}
                     </span>
 
@@ -146,7 +140,7 @@ export default function Founders({ founders }: FoundersProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${founder.name}'s LinkedIn`}
-                        className="p-1.5 rounded-lg text-text-muted hover:text-accent hover:bg-accent-light transition-all duration-200"
+                        className="p-1.5 border-[2px] border-black rounded-lg bg-surface text-text-primary hover:bg-accent-secondary hover:text-black shadow-[1.5px_1.5px_0px_0px_#000] transition-all cursor-pointer"
                       >
                         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />

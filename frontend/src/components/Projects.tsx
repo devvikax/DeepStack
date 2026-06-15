@@ -137,43 +137,45 @@ export default function Projects({ projects }: ProjectsProps) {
 
   const categories = [
     { id: 'all', name: 'All' },
-    { id: 'ai', name: 'AI' },
-    { id: 'saas', name: 'SaaS' },
+    { id: 'all_ai', name: 'AI Solutions' },
+    { id: 'all_saas', name: 'SaaS Platforms' },
   ];
 
+  // Helper to map category names correctly
   const filteredProjects = currentProjects.filter((project) => {
     if (filter === 'all') return true;
-    return project.category === filter;
+    if (filter === 'all_ai') return project.category === 'ai';
+    if (filter === 'all_saas') return project.category === 'saas';
+    return true;
   });
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Live':
-        return 'bg-success/10 border-success/20 text-success';
+        return 'bg-success/20 border-black text-text-primary';
       case 'Beta':
-        return 'bg-warning/10 border-warning/20 text-warning';
+        return 'bg-warning/20 border-black text-text-primary';
       case 'In Development':
-        return 'bg-accent/10 border-accent/20 text-accent';
+        return 'bg-accent/20 border-black text-text-primary';
       default:
-        return 'bg-zinc-100 border-zinc-200 text-zinc-500';
+        return 'bg-surface-muted border-black text-text-muted';
     }
   };
 
   return (
-    <section id="projects" className="py-24 bg-surface relative overflow-hidden select-none">
+    <section id="projects" className="py-24 bg-surface border-b-[3.5px] border-black relative overflow-hidden select-none">
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center gap-2 mb-12">
-          <span className="font-sans text-xs font-bold text-accent tracking-widest uppercase">
+        <div className="flex flex-col items-center text-center gap-3 mb-12">
+          <span className="font-mono text-[11px] font-black uppercase tracking-wider text-accent border-[2.5px] border-black px-3 py-1 bg-surface-muted rounded-lg shadow-[2px_2px_0px_0px_#000000]">
             Projects
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-text-primary">
+          <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-text-primary mt-2">
             What We've Shipped
           </h2>
-          <p className="font-sans text-sm text-text-secondary max-w-[500px] mt-1">
+          <p className="font-sans text-sm text-text-secondary max-w-[500px] mt-1 font-semibold">
             Real products. Real users. Real impact. Filter by category below.
           </p>
-          <div className="w-12 h-[3px] rounded-full bg-accent mt-2" />
         </div>
 
         {/* Filter Tabs */}
@@ -182,34 +184,34 @@ export default function Projects({ projects }: ProjectsProps) {
             const isActive = filter === cat.id;
             return (
               <button
+                suppressHydrationWarning={true}
                 key={cat.id}
                 onClick={() => setFilter(cat.id)}
-                className={`relative px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider transition-colors duration-200 focus:outline-none ${
-                  isActive ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                className={`px-4 py-2 border-[2.5px] rounded-lg font-mono text-xs uppercase font-extrabold tracking-wider transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? 'bg-accent text-white border-black shadow-[3px_3px_0px_0px_#000000]'
+                    : 'border-transparent text-text-secondary hover:text-text-primary hover:border-black hover:bg-surface-muted'
                 }`}
               >
                 {cat.name}
-                {isActive && (
-                  <span className="absolute left-2 right-2 bottom-0 h-[2px] bg-accent rounded-full animate-in fade-in duration-200" />
-                )}
               </button>
             );
           })}
         </div>
 
-        {/* Projects Grid: 2-column on desktop, uniform card sizing */}
-        <div className="max-w-[880px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Projects Grid: 2-column on desktop */}
+        <div className="max-w-[880px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project) => {
             const statusClass = getStatusColor(project.status);
 
             return (
               <div
                 key={project.slug}
-                className="bg-bg rounded-xl border border-border overflow-hidden hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="bg-bg border-[3.5px] border-black rounded-2xl overflow-hidden shadow-neo hover:shadow-neo-hover hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
               >
                 {/* Mockup Preview Area */}
                 <div
-                  className="w-full bg-surface-muted border-b border-border h-[160px] flex items-center justify-center overflow-hidden"
+                  className="w-full bg-surface-muted border-b-[3px] border-black h-[160px] flex items-center justify-center overflow-hidden"
                 >
                   {project.imagePath ? (
                     <img src={project.imagePath} alt={project.name} className="w-full h-full object-cover" />
@@ -219,33 +221,33 @@ export default function Projects({ projects }: ProjectsProps) {
                 </div>
 
                 {/* Details Content Area */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                  <div className="flex flex-col gap-3">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-surface">
+                  <div className="flex flex-col gap-4">
                     {/* Top Row: Title & Status */}
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display font-extrabold text-base text-text-primary leading-tight">
+                      <h3 className="font-display font-black text-base text-text-primary leading-tight uppercase tracking-wide">
                         {project.name}
                       </h3>
-                      <span className={`px-2 py-0.5 rounded-full border text-[8px] font-bold uppercase tracking-wider flex-shrink-0 ${statusClass}`}>
+                      <span className={`px-2.5 py-0.5 border-[2px] border-black rounded-md text-[8px] font-extrabold uppercase tracking-wider flex-shrink-0 shadow-[1.5px_1.5px_0px_0px_#000] ${statusClass}`}>
                         {project.status}
                       </span>
                     </div>
 
-                    <p className="font-sans text-xs leading-relaxed text-text-secondary">
+                    <p className="font-sans text-xs leading-relaxed text-text-secondary font-semibold">
                       {project.tagline}
                     </p>
 
                     {/* Quantified Business Impact & Role */}
-                    <div className="flex flex-col gap-1.5 bg-bg p-2.5 rounded-lg border border-border/80 text-[10px] leading-relaxed">
+                    <div className="flex flex-col gap-1.5 bg-surface-muted p-3 border-[2.5px] border-black rounded-xl text-[10px] leading-relaxed shadow-[2px_2px_0px_0px_#000000]">
                       {project.impact && (
                         <div className="flex items-start gap-1.5">
-                          <span className="font-bold text-accent uppercase tracking-wider">IMPACT:</span>
-                          <span className="text-text-secondary font-medium">{project.impact}</span>
+                          <span className="font-mono font-black text-accent uppercase tracking-wider">IMPACT:</span>
+                          <span className="text-text-primary font-bold">{project.impact}</span>
                         </div>
                       )}
                       <div className="flex items-start gap-1.5">
-                        <span className="font-bold text-text-primary uppercase tracking-wider">ROLE:</span>
-                        <span className="text-text-secondary font-medium">{project.role}</span>
+                        <span className="font-mono font-black text-text-primary uppercase tracking-wider">ROLE:</span>
+                        <span className="text-text-secondary font-semibold">{project.role}</span>
                       </div>
                     </div>
 
@@ -254,7 +256,7 @@ export default function Projects({ projects }: ProjectsProps) {
                       {project.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-2 py-0.5 rounded-md bg-surface-muted text-text-secondary font-mono text-[9px] border border-border/40"
+                          className="px-2.5 py-1 border-[2px] border-black rounded-lg bg-surface text-text-primary font-mono text-[9px] font-bold shadow-[1.5px_1.5px_0px_0px_#000]"
                         >
                           {t}
                         </span>
@@ -263,21 +265,21 @@ export default function Projects({ projects }: ProjectsProps) {
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="flex items-center gap-5 mt-5 pt-3 border-t border-border/40">
+                  <div className="flex items-center gap-5 mt-6 pt-4 border-t-[2.5px] border-black">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="flex items-center gap-1.5 text-xs font-bold text-accent hover:text-accent-secondary transition-colors duration-200"
+                      className="flex items-center gap-1.5 text-xs font-black text-accent uppercase tracking-wide hover:text-accent-secondary transition-colors duration-200"
                     >
-                      <Eye className="w-3.5 h-3.5" />
+                      <Eye className="w-4 h-4 stroke-[3]" />
                       <span>Case Study</span>
                     </Link>
 
                     {project.slug !== 'stealth-product' && (
                       <a
                         href="#contact"
-                        className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors duration-200"
+                        className="flex items-center gap-1.5 text-xs font-black text-text-secondary uppercase tracking-wide hover:text-text-primary transition-colors duration-200"
                       >
-                        <FileText className="w-3.5 h-3.5" />
+                        <FileText className="w-4 h-4 stroke-[2.5]" />
                         <span>Request Demo</span>
                       </a>
                     )}

@@ -24,16 +24,15 @@ interface MetricCardProps {
 
 function MetricCard({ title, value, subText, icon: Icon, colorClass }: MetricCardProps) {
   return (
-    <div className="relative group overflow-hidden bg-[#0d1527]/40 border border-white/5 rounded-2xl p-6 shadow-xl transition-all hover:bg-[#0d1527]/60">
-      <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-24 h-24 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+    <div className="relative overflow-hidden bg-surface border-[3px] border-black rounded-2xl p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_0px_var(--accent)] transition-all duration-200">
       <div className="flex items-start justify-between">
-        <div className="space-y-2">
-          <span className="text-xs font-semibold text-gray-400 font-sans">{title}</span>
-          <div className="text-3xl font-extrabold text-white font-sans tracking-tight">{value}</div>
-          <p className="text-[10px] text-gray-500 font-sans">{subText}</p>
+        <div className="space-y-1">
+          <span className="text-[10px] font-mono font-black text-text-secondary uppercase tracking-wider block">{title}</span>
+          <div className="text-3xl font-display font-black text-text-primary tracking-tight">{value}</div>
+          <p className="text-[10px] font-mono font-bold text-text-muted">{subText}</p>
         </div>
-        <div className={`p-3 rounded-xl ${colorClass} shrink-0`}>
-          <Icon className="w-5 h-5" />
+        <div className={`p-3 rounded-xl border-[2px] border-black text-black shrink-0 shadow-[2px_2px_0px_0px_#000000] ${colorClass}`}>
+          <Icon className="w-5 h-5 text-black" />
         </div>
       </div>
     </div>
@@ -118,15 +117,15 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
   const getStatusBadgeClass = (status: string) => {
     switch (status) {
       case 'NEW':
-        return 'bg-blue-500/10 text-blue-400 border border-blue-500/10';
+        return 'bg-blue-500 text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'CONTACTED':
-        return 'bg-amber-500/10 text-amber-400 border border-amber-500/10';
+        return 'bg-accent-secondary text-black border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'PROPOSAL_SENT':
-        return 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/10';
+        return 'bg-accent text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       case 'WON':
-        return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/10';
+        return 'bg-success text-white border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
       default:
-        return 'bg-gray-500/10 text-gray-400 border border-gray-500/10';
+        return 'bg-surface-muted text-text-primary border-[1.5px] border-black shadow-[1.5px_1.5px_0px_0px_#000000]';
     }
   };
 
@@ -134,11 +133,11 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
     <div className="space-y-8">
       {/* Welcome header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white font-sans flex items-center gap-2">
+        <h1 className="text-2xl font-black tracking-tight text-text-primary font-display flex items-center gap-2">
           <span>Operations Command Center</span>
         </h1>
-        <p className="text-gray-400 text-sm font-sans mt-1">
-          DeepStack Technologies platform statistics, lead funnel status, and custom site traffic logs.
+        <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
+          DeepStack Technologies platform statistics, lead funnel status, and traffic logs.
         </p>
       </div>
 
@@ -149,28 +148,28 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
           value={metrics.totalLeads}
           subText={`${metrics.newLeads} new submissions in pipeline`}
           icon={Inbox}
-          colorClass="bg-violet-600/10 text-violet-400 border border-violet-500/20"
+          colorClass="bg-accent-secondary"
         />
         <MetricCard
           title="Total Traffic"
           value={metrics.totalVisits}
           subText="Direct pageviews tracked natively"
           icon={Eye}
-          colorClass="bg-blue-600/10 text-blue-400 border border-blue-500/20"
+          colorClass="bg-accent-secondary"
         />
         <MetricCard
           title="Client Conversion"
           value={`${metrics.conversionRate}%`}
           subText="Inquiries per website visitor"
           icon={TrendingUp}
-          colorClass="bg-emerald-600/10 text-emerald-400 border border-emerald-500/20"
+          colorClass="bg-accent-secondary"
         />
         <MetricCard
           title="Active Projects"
           value={metrics.activeProjects}
-          subText={`${metrics.approvedTestimonials} approved client testimonials`}
+          subText={`${metrics.approvedTestimonials} approved testimonials`}
           icon={Briefcase}
-          colorClass="bg-amber-600/10 text-amber-400 border border-amber-500/20"
+          colorClass="bg-accent-secondary"
         />
       </div>
 
@@ -178,13 +177,13 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* SVG Line Chart */}
-        <div className="lg:col-span-8 bg-[#0d1527]/40 border border-white/5 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-sm text-white font-sans uppercase tracking-wider font-mono">
+        <div className="lg:col-span-8 bg-surface border-[3.5px] border-black rounded-2xl p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_var(--accent)] flex flex-col justify-between">
+          <div className="flex items-center justify-between mb-4 border-b-[2px] border-black pb-3">
+            <h3 className="font-mono font-black text-xs text-text-primary uppercase tracking-wider">
               Visitor Traffic Trend (Last 7 Days)
             </h3>
-            <span className="text-[10px] text-gray-500 font-mono">
-              Native SQLite logging
+            <span className="text-[10px] font-mono font-bold text-text-muted">
+              Native SQLite logs
             </span>
           </div>
 
@@ -192,8 +191,8 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
             <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-full" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
 
@@ -202,22 +201,23 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
                 const yVal = paddingTop + (i / 3) * chartHeight;
                 const valueLabel = Math.round(maxVal - (i / 3) * maxVal);
                 return (
-                  <g key={i} className="opacity-20">
+                  <g key={i} className="opacity-30">
                     <line 
                       x1={paddingLeft} 
                       y1={yVal} 
                       x2={svgWidth - paddingRight} 
                       y2={yVal} 
-                      stroke="#ffffff" 
-                      strokeWidth="1" 
+                      stroke="var(--text-primary)" 
+                      strokeWidth="1.5" 
                       strokeDasharray="4 4"
                     />
                     <text 
                       x={paddingLeft - 10} 
                       y={yVal + 4} 
-                      fill="#ffffff" 
+                      fill="var(--text-primary)" 
                       fontSize="9" 
                       fontFamily="monospace" 
+                      fontWeight="bold"
                       textAnchor="end"
                     >
                       {valueLabel}
@@ -232,7 +232,7 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
                   {/* Fill Area */}
                   <path d={areaPath} fill="url(#chartGradient)" />
                   {/* Line */}
-                  <path d={linePath} fill="none" stroke="#8b5cf6" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d={linePath} fill="none" stroke="var(--accent)" strokeWidth="3.5" strokeLinecap="round" />
                   
                   {/* Data Points */}
                   {coords.map((point, idx) => (
@@ -240,17 +240,10 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
                       <circle 
                         cx={point.x} 
                         cy={point.y} 
-                        r="4.5" 
-                        fill="#8b5cf6" 
-                        stroke="#0d1527" 
-                        strokeWidth="2" 
-                      />
-                      <circle 
-                        cx={point.x} 
-                        cy={point.y} 
-                        r="8" 
-                        fill="#8b5cf6" 
-                        className="opacity-0 hover:opacity-25 transition-opacity" 
+                        r="6" 
+                        fill="var(--accent-secondary)" 
+                        stroke="#000000" 
+                        strokeWidth="2.5" 
                       />
                     </g>
                   ))}
@@ -263,9 +256,10 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
                   key={idx} 
                   x={point.x} 
                   y={svgHeight - 15} 
-                  fill="#9ca3af" 
+                  fill="var(--text-secondary)" 
                   fontSize="8.5" 
-                  fontFamily="sans-serif" 
+                  fontFamily="monospace" 
+                  fontWeight="bold"
                   textAnchor="middle"
                 >
                   {point.date}
@@ -276,42 +270,42 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
         </div>
 
         {/* Top Visited Pages */}
-        <div className="lg:col-span-4 bg-[#0d1527]/40 border border-white/5 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+        <div className="lg:col-span-4 bg-surface border-[3.5px] border-black rounded-2xl p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_var(--accent)] flex flex-col justify-between">
           <div className="space-y-4">
-            <h3 className="font-bold text-sm text-white font-sans uppercase tracking-wider font-mono">
+            <h3 className="font-mono font-black text-xs text-text-primary uppercase tracking-wider border-b-[2px] border-black pb-3">
               Top Visited Routes
             </h3>
-            <div className="divide-y divide-white/5">
+            <div className="divide-y-[1.5px] divide-black">
               {topPaths.length === 0 ? (
-                <p className="text-gray-500 text-xs py-4 text-center">No traffic recorded yet</p>
+                <p className="text-text-muted text-xs py-6 text-center font-semibold">No traffic recorded yet</p>
               ) : (
                 topPaths.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between py-3 font-sans text-xs">
-                    <span className="font-mono text-gray-400 truncate max-w-[180px]">{item.path}</span>
-                    <span className="font-mono font-bold text-violet-400">{item.count} views</span>
+                  <div key={idx} className="flex items-center justify-between py-3.5 font-sans text-xs">
+                    <span className="font-mono font-bold text-text-primary truncate max-w-[180px]">{item.path}</span>
+                    <span className="font-mono font-black text-accent">{item.count} views</span>
                   </div>
                 ))
               )}
             </div>
           </div>
-          <div className="border-t border-white/5 pt-3">
-            <span className="text-[10px] text-gray-500 font-mono">
-              * Native pageviews exclude /admin paths
+          <div className="border-t-[2.5px] border-black pt-3">
+            <span className="text-[10px] text-text-muted font-mono font-bold">
+              * Pageviews exclude admin routes
             </span>
           </div>
         </div>
       </div>
 
       {/* Recent Leads Inbox view */}
-      <div className="bg-[#0d1527]/40 border border-white/5 rounded-2xl p-6 shadow-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-white/5 pb-4">
-          <h3 className="font-bold text-sm text-white font-sans uppercase tracking-wider font-mono flex items-center gap-2">
-            <ShieldAlert className="w-4.5 h-4.5 text-amber-500 animate-pulse" />
+      <div className="bg-surface border-[3.5px] border-black rounded-2xl p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_var(--accent)] space-y-4">
+        <div className="flex items-center justify-between border-b-[2.5px] border-black pb-4">
+          <h3 className="font-mono font-black text-xs text-text-primary uppercase tracking-wider flex items-center gap-2">
+            <ShieldAlert className="w-4.5 h-4.5 text-accent animate-pulse" />
             <span>Recent Inquiries Inbox</span>
           </h3>
           <Link 
             href="/admin/leads"
-            className="flex items-center gap-1 text-xs text-violet-400 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 font-mono text-xs font-black text-accent hover:underline transition-colors"
           >
             <span>Open Leads Page</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -321,39 +315,39 @@ export default function AdminDashboardClient({ data }: AdminDashboardClientProps
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/5 text-gray-500 text-[10px] uppercase font-bold font-mono">
-                <th className="py-2.5 px-3">Date</th>
-                <th className="py-2.5 px-3">Prospect</th>
-                <th className="py-2.5 px-3">Interest</th>
-                <th className="py-2.5 px-3">Budget</th>
-                <th className="py-2.5 px-3">Status</th>
+              <tr className="border-b-[2.5px] border-black text-text-primary text-[10px] uppercase font-mono font-black">
+                <th className="py-3 px-3">Date</th>
+                <th className="py-3 px-3">Prospect</th>
+                <th className="py-3 px-3">Interest</th>
+                <th className="py-3 px-3">Budget</th>
+                <th className="py-3 px-3">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-xs text-gray-300">
+            <tbody className="divide-y-[1.5px] divide-black text-xs text-text-secondary">
               {recentLeads.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-gray-500">
+                  <td colSpan={5} className="py-10 text-center text-text-muted font-semibold">
                     No leads registered yet. Form submissions will appear here instantly.
                   </td>
                 </tr>
               ) : (
                 recentLeads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-white/5 transition-colors">
-                    <td className="py-3 px-3 font-mono text-gray-400">
+                  <tr key={lead.id} className="hover:bg-surface-muted transition-colors">
+                    <td className="py-3.5 px-3 font-mono font-bold text-text-muted">
                       {new Date(lead.createdAt).toISOString().split('T')[0]}
                     </td>
-                    <td className="py-3 px-3">
-                      <div className="font-semibold text-white">{lead.name}</div>
-                      <div className="text-gray-500 font-mono text-[10px]">{lead.email}</div>
+                    <td className="py-3.5 px-3">
+                      <div className="font-mono font-black text-text-primary">{lead.name}</div>
+                      <div className="text-text-muted font-mono font-semibold text-[10px]">{lead.email}</div>
                     </td>
-                    <td className="py-3 px-3 font-semibold text-gray-200">
+                    <td className="py-3.5 px-3 font-mono font-extrabold text-text-primary">
                       {lead.interest}
                     </td>
-                    <td className="py-3 px-3 font-mono text-emerald-400">
+                    <td className="py-3.5 px-3 font-mono font-black text-success">
                       {lead.budget}
                     </td>
-                    <td className="py-3 px-3">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${getStatusBadgeClass(lead.status)}`}>
+                    <td className="py-3.5 px-3">
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-black uppercase inline-block ${getStatusBadgeClass(lead.status)}`}>
                         {lead.status}
                       </span>
                     </td>

@@ -23,7 +23,7 @@ export default function Footer({ settings }: FooterProps) {
   };
 
   return (
-    <footer id="footer" className="bg-surface border-t border-border/60 py-16 select-none relative z-10">
+    <footer id="footer" className="bg-surface border-t-[3.5px] border-black py-16 select-none relative z-10">
       <div className="max-w-[1200px] mx-auto px-6">
         
         {/* Footer Columns Grid */}
@@ -32,7 +32,7 @@ export default function Footer({ settings }: FooterProps) {
           {/* Column 1: Brand details */}
           <div className="md:col-span-4 flex flex-col gap-4">
             <a href="#hero" onClick={(e) => handleScrollTo(e, '#hero')} className="flex items-center gap-2 group self-start">
-              <div className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-sm shadow-sm gradient-bg group-hover:scale-105 transition-transform duration-200">
+              <div className="w-8 h-8 rounded-lg bg-accent border-[2px] border-black flex items-center justify-center text-white font-bold text-sm shadow-[2px_2px_0px_0px_#000000] group-hover:translate-x-[-2px] group-hover:translate-y-[-2px] group-hover:shadow-[3px_3px_0px_0px_#000000] transition-all duration-200">
                 <svg
                   className="w-4 h-4 text-white"
                   viewBox="0 0 24 24"
@@ -47,12 +47,12 @@ export default function Footer({ settings }: FooterProps) {
                   <polyline points="2 12 12 17 22 12" />
                 </svg>
               </div>
-              <span className="font-display font-bold text-base tracking-tight text-text-primary group-hover:text-accent transition-colors duration-200">
+              <span className="font-display font-black text-base tracking-tight text-text-primary group-hover:text-accent transition-colors duration-200">
                 DeepStack<span className="text-accent">.</span>
               </span>
             </a>
 
-            <p className="font-sans text-xs text-text-secondary leading-relaxed max-w-[280px]">
+            <p className="font-sans text-xs font-semibold text-text-secondary leading-relaxed max-w-[280px]">
               Engineers and designers building production-grade software with startup agility and enterprise quality.
             </p>
 
@@ -62,7 +62,7 @@ export default function Footer({ settings }: FooterProps) {
                 href={siteConfig.contact.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-bg hover:bg-accent-light text-text-secondary hover:text-accent rounded-lg border border-border/85 transition-colors"
+                className="p-2 bg-surface-muted text-text-primary rounded-lg border-[2px] border-black hover:bg-accent-secondary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2px_2px_0px_0px_#000000] transition-all"
                 aria-label="GitHub Account"
               >
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -73,7 +73,7 @@ export default function Footer({ settings }: FooterProps) {
                 href={siteConfig.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-bg hover:bg-accent-light text-text-secondary hover:text-accent rounded-lg border border-border/85 transition-colors"
+                className="p-2 bg-surface-muted text-text-primary rounded-lg border-[2px] border-black hover:bg-accent-secondary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2px_2px_0px_0px_#000000] transition-all"
                 aria-label="LinkedIn Account"
               >
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -86,7 +86,7 @@ export default function Footer({ settings }: FooterProps) {
                 href={siteConfig.contact.twitterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-bg hover:bg-accent-light text-text-secondary hover:text-accent rounded-lg border border-border/85 transition-colors"
+                className="p-2 bg-surface-muted text-text-primary rounded-lg border-[2px] border-black hover:bg-accent-secondary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[3px_3px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2px_2px_0px_0px_#000000] transition-all"
                 aria-label="Twitter Account"
               >
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -98,10 +98,10 @@ export default function Footer({ settings }: FooterProps) {
 
           {/* Column 2: Services */}
           <div className="md:col-span-3 flex flex-col gap-3">
-            <h4 className="font-display font-bold text-xs text-text-primary uppercase tracking-wider">
+            <h4 className="font-mono font-black text-xs text-text-primary uppercase tracking-wider border-b-[2px] border-black pb-1.5 self-start">
               Services
             </h4>
-            <div className="flex flex-col gap-2 font-sans text-xs text-text-secondary">
+            <div className="flex flex-col gap-2 font-sans text-xs font-semibold text-text-secondary">
               {siteConfig.services.slice(0, 5).map((service) => (
                 <a
                   key={service.id}
@@ -115,7 +115,7 @@ export default function Footer({ settings }: FooterProps) {
               <a
                 href="#services"
                 onClick={(e) => handleScrollTo(e, '#services')}
-                className="hover:text-accent hover:underline transition-colors font-semibold"
+                className="hover:text-accent hover:underline transition-colors font-bold"
               >
                 View all 9 services →
               </a>
@@ -124,10 +124,10 @@ export default function Footer({ settings }: FooterProps) {
 
           {/* Column 3: Company */}
           <div className="md:col-span-2 flex flex-col gap-3">
-            <h4 className="font-display font-bold text-xs text-text-primary uppercase tracking-wider">
+            <h4 className="font-mono font-black text-xs text-text-primary uppercase tracking-wider border-b-[2px] border-black pb-1.5 self-start">
               Company
             </h4>
-            <div className="flex flex-col gap-2.5 font-sans text-xs text-text-secondary">
+            <div className="flex flex-col gap-2.5 font-sans text-xs font-semibold text-text-secondary">
               <a href="#about" onClick={(e) => handleScrollTo(e, '#about')} className="hover:text-accent transition-colors">
                 About Us
               </a>
@@ -142,7 +142,7 @@ export default function Footer({ settings }: FooterProps) {
               </a>
               <span className="text-text-muted flex items-center gap-1.5 cursor-default">
                 <span>Careers</span>
-                <span className="px-1.5 py-0.5 rounded bg-surface-muted text-[8px] font-bold uppercase tracking-wide border border-border">
+                <span className="px-1.5 py-0.5 rounded bg-accent-secondary text-[8px] font-black uppercase tracking-wide border-[1.5px] border-black shadow-[1px_1px_0px_0px_#000000]">
                   Phase 2
                 </span>
               </span>
@@ -152,10 +152,10 @@ export default function Footer({ settings }: FooterProps) {
           {/* Column 4: Legal & Availability */}
           <div className="md:col-span-3 flex flex-col gap-4 justify-between">
             <div className="flex flex-col gap-3">
-              <h4 className="font-display font-bold text-xs text-text-primary uppercase tracking-wider">
+              <h4 className="font-mono font-black text-xs text-text-primary uppercase tracking-wider border-b-[2px] border-black pb-1.5 self-start">
                 Legal
               </h4>
-              <div className="flex flex-col gap-2 font-sans text-xs text-text-secondary">
+              <div className="flex flex-col gap-2 font-sans text-xs font-semibold text-text-secondary">
                 <Link href="/privacy" className="hover:text-accent transition-colors">
                   Privacy Policy
                 </Link>
@@ -170,7 +170,7 @@ export default function Footer({ settings }: FooterProps) {
 
             {/* Footer Availability Badge */}
             {(settings?.availabilityOpen !== undefined ? settings.availabilityOpen : siteConfig.availability.isOpen) && (
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-success/10 border border-success/20 text-success text-[11px] font-semibold self-start">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-success/15 border-[2px] border-black text-success text-[11px] font-bold self-start shadow-[2px_2px_0px_0px_#000000]">
                 <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
                 <span>{settings?.availabilityBadge || siteConfig.availability.footerText}</span>
               </div>
@@ -180,11 +180,11 @@ export default function Footer({ settings }: FooterProps) {
         </div>
 
         {/* Bottom copyright block */}
-        <div className="border-t border-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
-          <span className="font-sans text-[11px] text-text-muted">
+        <div className="border-t-[2.5px] border-black pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
+          <span className="font-sans text-[11px] font-semibold text-text-muted">
             © {new Date().getFullYear()} DeepStack Technologies. All rights reserved.
           </span>
-          <span className="font-sans text-[11px] text-text-muted flex items-center gap-1 justify-center">
+          <span className="font-sans text-[11px] font-semibold text-text-muted flex items-center gap-1 justify-center">
             <span>Made with</span>
             <Heart className="w-3.5 h-3.5 text-[#EF4444] fill-[#EF4444]" />
             <span>in India</span>

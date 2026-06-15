@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useTransition } from 'react';
-import { updateService } from '@/app/actions/services';
+import { createService, updateService, deleteService } from '@/app/actions/services';
 import { 
   Edit3, 
   Layers, 
@@ -15,7 +15,9 @@ import {
   Code,
   Star,
   X,
-  Bookmark
+  Bookmark,
+  Plus,
+  Trash2
 } from 'lucide-react';
 
 interface Service {
@@ -61,6 +63,20 @@ export default function ServicesDashboardClient({ initialServices }: ServicesDas
     </svg>
   );
 
+  const handleStartAdd = () => {
+    setEditingService({
+      id: 0,
+      name: '',
+      category: 'saas',
+      iconName: 'Layers',
+      description: '',
+      deliverable: '',
+      mostRequested: false,
+      displayOrder: services.length + 1
+    });
+    setErrorMsg('');
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingService) return;
@@ -78,25 +94,59 @@ export default function ServicesDashboardClient({ initialServices }: ServicesDas
     };
 
     startTransition(async () => {
-      const res = await updateService(editingService.id, payload);
+      let res;
+      if (editingService.id) {
+        res = await updateService(editingService.id, payload);
+      } else {
+        res = await createService(payload);
+      }
+
       if (res.success && res.service) {
-        setServices(prev => prev.map(s => s.id === editingService.id ? (res.service as Service) : s).sort((a,b) => a.displayOrder - b.displayOrder));
+        const savedService = res.service as Service;
+        if (editingService.id) {
+          setServices(prev => prev.map(s => s.id === editingService.id ? savedService : s).sort((a,b) => a.displayOrder - b.displayOrder));
+        } else {
+          setServices(prev => [...prev, savedService].sort((a,b) => a.displayOrder - b.displayOrder));
+        }
         setEditingService(null);
       } else {
-        setErrorMsg(res.error || 'Failed to update service');
+        setErrorMsg(res.error || 'Failed to save service');
+      }
+    });
+  };
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('Are you sure you want to permanently delete this service?')) return;
+    startTransition(async () => {
+      const res = await deleteService(id);
+      if (res.success) {
+        setServices(prev => prev.filter(s => s.id !== id));
+      } else {
+        alert(res.error || 'Failed to delete service');
       }
     });
   };
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-black tracking-tight text-text-primary font-display flex items-center gap-2">
-          <span>Services CMS</span>
-        </h1>
-        <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
-          Customize individual service descriptions, deliverables lists, sorting display order, and priority tags.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-black tracking-tight text-text-primary font-display flex items-center gap-2">
+            <span>Services CMS</span>
+          </h1>
+          <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
+            Customize individual service descriptions, deliverables lists, sorting display order, and priority tags.
+          </p>
+        </div>
+        {!editingService && (
+          <button
+            onClick={handleStartAdd}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-[2px] border-black bg-accent text-white hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs font-bold font-mono transition-all cursor-pointer shadow-[2px_2px_0px_0px_#000000]"
+          >
+            <Plus className="w-4 h-4 text-white" />
+            <span>Add Service</span>
+          </button>
+        )}
       </div>
 
       {editingService ? (
@@ -104,7 +154,7 @@ export default function ServicesDashboardClient({ initialServices }: ServicesDas
         <div className="bg-surface border-[3px] border-black rounded-2xl p-6 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)]">
           <div className="flex items-center justify-between border-b-[3px] border-black pb-4 mb-6">
             <h3 className="text-lg font-black text-text-primary font-display">
-              Edit Service: {editingService.name}
+              {editingService.id ? `Edit Service: ${editingService.name}` : 'Create Service'}
             </h3>
             <button
               onClick={() => setEditingService(null)}
@@ -298,13 +348,22 @@ export default function ServicesDashboardClient({ initialServices }: ServicesDas
                   <span className="text-[10px] font-mono font-black text-text-muted">
                     ORDER: {service.displayOrder}
                   </span>
-                  <button
-                    onClick={() => setEditingService(service)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border-[2px] border-black bg-bg text-text-primary hover:bg-surface-muted text-xs font-bold font-mono cursor-pointer transition-all shadow-[2px_2px_0px_0px_#000000]"
-                  >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    <span>Edit</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleDelete(service.id)}
+                      className="inline-flex items-center justify-center p-1.5 rounded-lg border-[2px] border-black bg-red-500 text-white hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[0.5px_0.5px_0px_0px_#000000] shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer"
+                      aria-label="Delete Service"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => setEditingService(service)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border-[2px] border-black bg-bg text-text-primary hover:bg-surface-muted text-xs font-bold font-mono cursor-pointer transition-all shadow-[2px_2px_0px_0px_#000000]"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             );

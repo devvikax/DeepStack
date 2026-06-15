@@ -65,3 +65,51 @@ export async function updateService(id: number, data: {
     return { success: false, error: 'Failed to update service' };
   }
 }
+
+export async function createService(data: {
+  name: string;
+  category: string;
+  iconName: string;
+  description: string;
+  deliverable: string;
+  mostRequested: boolean;
+  displayOrder: number;
+}) {
+  try {
+    const res = await fetchWithAuth(`${BACKEND_URL}/api/services`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error('Failed to create service');
+    const responseData = await res.json();
+
+    revalidatePath('/admin/services');
+    revalidatePath('/');
+    return { success: true, service: responseData.service };
+  } catch (error: any) {
+    if (error.message === 'Unauthorized') {
+      redirect('/admin/login');
+    }
+    console.error('Failed to create service:', error);
+    return { success: false, error: 'Failed to create service' };
+  }
+}
+
+export async function deleteService(id: number) {
+  try {
+    const res = await fetchWithAuth(`${BACKEND_URL}/api/services/${id}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) throw new Error('Failed to delete service');
+
+    revalidatePath('/admin/services');
+    revalidatePath('/');
+    return { success: true };
+  } catch (error: any) {
+    if (error.message === 'Unauthorized') {
+      redirect('/admin/login');
+    }
+    console.error('Failed to delete service:', error);
+    return { success: false, error: 'Failed to delete service' };
+  }
+}

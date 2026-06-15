@@ -57,7 +57,7 @@ export default function Process() {
         {/* Timeline container */}
         <div className="relative">
           {/* Animated Connecting Line - Desktop Only */}
-          <div className="hidden lg:block absolute top-[44px] left-8 right-8 h-[6px] bg-black rounded-full -z-10 overflow-hidden">
+          <div className="hidden xl:block absolute top-[44px] left-8 right-8 h-[6px] bg-black rounded-full -z-10 overflow-hidden">
             <div
               className="h-full bg-accent transition-all duration-150 ease-out"
               style={{ width: `${scrollProgress * 100}%` }}
@@ -65,7 +65,7 @@ export default function Process() {
           </div>
 
           {/* Desktop Timeline Layout */}
-          <div className="hidden lg:grid grid-cols-7 gap-4 relative">
+          <div className="hidden xl:grid grid-cols-7 gap-4 relative">
             {siteConfig.process.map((stage) => {
               const IconComponent = iconMap[stage.id] || Compass;
               return (
@@ -96,7 +96,7 @@ export default function Process() {
           </div>
 
           {/* Mobile Layout (Vertical Timeline) */}
-          <div className="lg:hidden flex flex-col gap-8 relative pl-6 border-l-[3.5px] border-black">
+          <div className="xl:hidden flex flex-col gap-8 relative pl-6 border-l-[3.5px] border-black">
             {/* Animated Connecting Line - Mobile */}
             <div
               className="absolute left-[-3.5px] top-0 w-[3.5px] bg-accent transition-all duration-150 ease-out"

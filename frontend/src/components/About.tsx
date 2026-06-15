@@ -52,10 +52,10 @@ function CountUpNumber({ value, suffix = '' }: { value: string; suffix?: string 
   }, [target, hasAnimated]);
 
   return (
-    <div ref={elementRef} className="font-display text-4xl sm:text-5xl font-extrabold text-accent inline-flex items-baseline">
+    <div ref={elementRef} className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-accent inline-flex items-baseline">
       <span>{count}</span>
       {parsedSuffix && (
-        <span className={`text-xl sm:text-2xl font-bold text-accent/80 ${isLetter ? 'ml-1' : ''}`}>
+        <span className={`text-lg sm:text-xl md:text-2xl font-bold text-accent/80 ${isLetter ? 'ml-1' : ''}`}>
           {parsedSuffix}
         </span>
       )}
@@ -119,14 +119,14 @@ export default function About({ story, philosophy }: AboutProps) {
               {siteConfig.stats.map((stat, idx) => (
                 <div key={idx} className="flex flex-col items-center sm:items-start text-center sm:text-left">
                   <CountUpNumber value={stat.value} />
-                  <span className="font-mono text-xs font-black uppercase tracking-wider text-text-primary mt-2">{stat.label}</span>
-                  <span className="font-sans text-[10px] font-bold text-text-muted mt-1 leading-tight">{stat.description}</span>
+                  <span className="font-mono text-[10px] sm:text-xs font-black uppercase tracking-wider text-text-primary mt-2">{stat.label}</span>
+                  <span className="font-sans text-[9px] sm:text-[10px] font-bold text-text-muted mt-1 leading-tight">{stat.description}</span>
                 </div>
               ))}
             </div>
 
             {/* Differentiator Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {differentiators.map((diff, idx) => {
                 const IconComponent = diff.icon;
                 return (
@@ -137,7 +137,7 @@ export default function About({ story, philosophy }: AboutProps) {
                     <div className="w-10 h-10 border-[2.5px] border-black rounded-lg bg-accent-secondary flex items-center justify-center text-black mb-4 shadow-[2px_2px_0px_0px_#000000] group-hover:scale-105 transition-transform duration-200">
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display font-black text-sm text-text-primary mb-2 uppercase tracking-wide">
+                    <h3 className="font-display font-black text-sm text-text-primary mb-2 uppercase tracking-wide leading-snug">
                       {diff.title}
                     </h3>
                     <p className="font-sans text-xs text-text-secondary leading-relaxed font-semibold">

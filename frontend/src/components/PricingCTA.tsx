@@ -88,7 +88,7 @@ export default function PricingCTA({ onEstimateComplete }: PricingCTAProps) {
                 return (
                   <div
                     key={path.title}
-                    className="p-5 rounded-2xl border-[3px] border-black bg-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_0px_var(--accent)] transition-all duration-200 group"
+                    className="p-5 rounded-2xl border-[3px] border-black bg-surface flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center justify-between gap-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_var(--accent)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[6px_6px_0px_0px_var(--accent)] transition-all duration-200 group"
                   >
                     <div className="flex items-start gap-4">
                       <div className="w-11 h-11 rounded-xl bg-accent-secondary border-[2px] border-black flex items-center justify-center text-black flex-shrink-0 mt-0.5 shadow-[2px_2px_0px_0px_#000000]">
@@ -107,7 +107,7 @@ export default function PricingCTA({ onEstimateComplete }: PricingCTAProps) {
                     {path.isLink ? (
                       <Link
                         href={path.href || '#'}
-                        className="px-4 py-2.5 rounded-xl border-[2.5px] border-black bg-surface text-text-primary font-mono text-xs font-black hover:bg-accent-secondary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2.5px_2.5px_0px_0px_#000000] transition-all flex items-center gap-1.5 flex-shrink-0 self-start sm:self-auto"
+                        className="px-4 py-2.5 rounded-xl border-[2.5px] border-black bg-surface text-text-primary font-mono text-xs font-black hover:bg-accent-secondary hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2.5px_2.5px_0px_0px_#000000] transition-all flex items-center gap-1.5 flex-shrink-0 self-start sm:self-auto lg:self-start xl:self-auto"
                       >
                         <span>{path.btnText}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export default function PricingCTA({ onEstimateComplete }: PricingCTAProps) {
                       <button
                         onClick={(e) => handleScrollToContact(e, path.actionValue || '')}
                         suppressHydrationWarning
-                        className="px-4 py-2.5 rounded-xl border-[2.5px] border-black bg-accent text-white font-mono text-xs font-black hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2.5px_2.5px_0px_0px_#000000] transition-all flex items-center gap-1.5 flex-shrink-0 self-start sm:self-auto cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl border-[2.5px] border-black bg-accent text-white font-mono text-xs font-black hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000000] shadow-[2.5px_2.5px_0px_0px_#000000] transition-all flex items-center gap-1.5 flex-shrink-0 self-start sm:self-auto lg:self-start xl:self-auto cursor-pointer"
                       >
                         <span>{path.btnText}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-white" />

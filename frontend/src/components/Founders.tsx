@@ -41,7 +41,7 @@ function FounderAvatar({ name, initials, imagePath }: { name: string; initials: 
             <circle cx="50" cy="40" r="22" fill={`url(#${gradientId})`} />
             <path d="M15 88C15 72 32 64 50 64C68 64 85 72 85 88" fill={`url(#${gradientId})`} />
           </svg>
-          <span className="absolute font-display font-black text-lg text-white select-none">
+          <span className="absolute font-display font-black text-2xl text-white select-none">
             {initials}
           </span>
         </>

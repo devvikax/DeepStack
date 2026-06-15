@@ -1,13 +1,15 @@
 'use client';
 
 import React, { useState, useTransition } from 'react';
-import { updateFounder } from '@/app/actions/founders';
+import { createFounder, updateFounder, deleteFounder } from '@/app/actions/founders';
 import { 
   Edit3, 
   Upload, 
   User, 
   X,
-  Clock
+  Clock,
+  Plus,
+  Trash2
 } from 'lucide-react';
 
 interface Founder {
@@ -64,6 +66,22 @@ export default function FoundersDashboardClient({ initialFounders }: FoundersDas
     }
   };
 
+  const handleStartAdd = () => {
+    setEditingFounder({
+      id: '',
+      name: '',
+      title: '',
+      oneLiner: '',
+      skills: '',
+      linkedin: '',
+      github: '',
+      imagePath: '',
+      yearsTogether: '',
+      displayOrder: founders.length + 1
+    });
+    setErrorMsg('');
+  };
+
   // Handle save
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,25 +102,59 @@ export default function FoundersDashboardClient({ initialFounders }: FoundersDas
     };
 
     startTransition(async () => {
-      const res = await updateFounder(editingFounder.id, payload);
+      let res;
+      if (editingFounder.id) {
+        res = await updateFounder(editingFounder.id, payload);
+      } else {
+        res = await createFounder(payload);
+      }
+
       if (res.success && res.founder) {
-        setFounders(prev => prev.map(f => f.id === editingFounder.id ? (res.founder as Founder) : f).sort((a,b) => a.displayOrder - b.displayOrder));
+        const savedFounder = res.founder as Founder;
+        if (editingFounder.id) {
+          setFounders(prev => prev.map(f => f.id === editingFounder.id ? savedFounder : f).sort((a,b) => a.displayOrder - b.displayOrder));
+        } else {
+          setFounders(prev => [...prev, savedFounder].sort((a,b) => a.displayOrder - b.displayOrder));
+        }
         setEditingFounder(null);
       } else {
-        setErrorMsg(res.error || 'Failed to update founder profile.');
+        setErrorMsg(res.error || 'Failed to save founder profile.');
+      }
+    });
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to permanently delete this founder profile?')) return;
+    startTransition(async () => {
+      const res = await deleteFounder(id);
+      if (res.success) {
+        setFounders(prev => prev.filter(f => f.id !== id));
+      } else {
+        alert('Failed to delete founder profile');
       }
     });
   };
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-black tracking-tight text-text-primary font-display">
-          Founders Profiles CMS
-        </h1>
-        <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
-          Edit individual co-founder bios, skill specialties, years together, social handles, and avatars.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-black tracking-tight text-text-primary font-display">
+            Founders Profiles CMS
+          </h1>
+          <p className="text-text-secondary font-semibold text-sm font-sans mt-1">
+            Edit Bios, skill specialties, years together, social handles, and avatars.
+          </p>
+        </div>
+        {!editingFounder && (
+          <button
+            onClick={handleStartAdd}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-[2px] border-black bg-accent text-white hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs font-bold font-mono transition-all cursor-pointer shadow-[2px_2px_0px_0px_#000000]"
+          >
+            <Plus className="w-4 h-4 text-white" />
+            <span>Add Founder</span>
+          </button>
+        )}
       </div>
 
       {editingFounder ? (
@@ -112,7 +164,7 @@ export default function FoundersDashboardClient({ initialFounders }: FoundersDas
           <div className="relative bg-surface border-[3px] border-black rounded-2xl p-6 sm:p-8 shadow-sm">
             <div className="flex items-center justify-between border-b-[2.5px] border-black pb-4 mb-6">
               <h3 className="text-lg font-black text-text-primary font-display">
-                Edit Profile: {editingFounder.name}
+                {editingFounder.id ? `Edit Profile: ${editingFounder.name}` : 'Create Founder Profile'}
               </h3>
               <button
                 onClick={() => setEditingFounder(null)}
@@ -380,13 +432,22 @@ export default function FoundersDashboardClient({ initialFounders }: FoundersDas
                     </a>
                   )}
                 </div>
-                <button
-                  onClick={() => setEditingFounder(founder)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-[2px] border-black bg-surface text-text-primary font-mono text-xs font-black hover:bg-accent-secondary hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[0.5px_0.5px_0px_0px_#000000] shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer"
-                >
-                  <Edit3 className="w-3.5 h-3.5" />
-                  <span>Edit</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => handleDelete(founder.id)}
+                    className="inline-flex items-center justify-center p-1.5 rounded-xl border-[2px] border-black bg-red-500 text-white hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[0.5px_0.5px_0px_0px_#000000] shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer"
+                    aria-label="Delete Founder"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => setEditingFounder(founder)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-[2px] border-black bg-surface text-text-primary font-mono text-xs font-black hover:bg-accent-secondary hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-[0.5px_0.5px_0px_0px_#000000] shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                    <span>Edit</span>
+                  </button>
+                </div>
               </div>
             </div>
           ))}

@@ -67,3 +67,53 @@ export async function updateFounder(id: string, data: {
     return { success: false, error: 'Failed to update founder profile' };
   }
 }
+
+export async function createFounder(data: {
+  name: string;
+  title: string;
+  oneLiner: string;
+  skills: string;
+  linkedin?: string;
+  github?: string;
+  imagePath?: string;
+  yearsTogether: string;
+  displayOrder: number;
+}) {
+  try {
+    const res = await fetchWithAuth(`${BACKEND_URL}/api/founders`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error('Failed to create founder profile');
+    const responseData = await res.json();
+
+    revalidatePath('/admin/founders');
+    revalidatePath('/');
+    return { success: true, founder: responseData.founder };
+  } catch (error: any) {
+    if (error.message === 'Unauthorized') {
+      redirect('/admin/login');
+    }
+    console.error('Failed to create founder:', error);
+    return { success: false, error: 'Failed to create founder profile' };
+  }
+}
+
+export async function deleteFounder(id: string) {
+  try {
+    const res = await fetchWithAuth(`${BACKEND_URL}/api/founders/${id}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) throw new Error('Failed to delete founder profile');
+
+    revalidatePath('/admin/founders');
+    revalidatePath('/');
+    return { success: true };
+  } catch (error: any) {
+    if (error.message === 'Unauthorized') {
+      redirect('/admin/login');
+    }
+    console.error('Failed to delete founder:', error);
+    return { success: false, error: 'Failed to delete founder profile' };
+  }
+}

@@ -275,7 +275,7 @@ export default function BudgetEstimator({ onEstimateComplete }: BudgetEstimatorP
             <h4 className="font-mono font-black text-xs text-text-secondary uppercase tracking-wider">
               Estimated Budget Range
             </h4>
-            <div className="font-display text-3xl sm:text-4xl font-black text-accent tracking-tight mt-2.5 border-[2.5px] border-black px-4 py-2 bg-surface rounded-xl shadow-[3px_3px_0px_0px_#000000] inline-block">
+            <div className="font-display text-xl sm:text-2xl md:text-3xl font-black text-accent tracking-tight mt-2.5 border-[2.5px] border-black px-4 py-2 bg-surface rounded-xl shadow-[3px_3px_0px_0px_#000000] inline-block max-w-full break-words">
               {formatCurrency(calculateResult().min)} – {formatCurrency(calculateResult().max)}
             </div>
             <p className="font-sans font-semibold text-[11px] text-text-secondary mt-3 max-w-[280px] leading-relaxed mx-auto">

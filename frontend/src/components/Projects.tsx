@@ -225,7 +225,7 @@ export default function Projects({ projects }: ProjectsProps) {
                   <div className="flex flex-col gap-4">
                     {/* Top Row: Title & Status */}
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display font-black text-base text-text-primary leading-tight uppercase tracking-wide">
+                      <h3 className="font-display font-black text-sm sm:text-base text-text-primary leading-tight uppercase tracking-wide">
                         {project.name}
                       </h3>
                       <span className={`px-2.5 py-0.5 border-[2px] border-black rounded-md text-[8px] font-extrabold uppercase tracking-wider flex-shrink-0 shadow-[1.5px_1.5px_0px_0px_#000] ${statusClass}`}>
@@ -265,7 +265,7 @@ export default function Projects({ projects }: ProjectsProps) {
                   </div>
 
                   {/* Actions Bar */}
-                  <div className="flex items-center gap-5 mt-6 pt-4 border-t-[2.5px] border-black">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 pt-4 border-t-[2.5px] border-black">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="flex items-center gap-1.5 text-xs font-black text-accent uppercase tracking-wide hover:text-accent-secondary transition-colors duration-200"

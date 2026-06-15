@@ -104,11 +104,11 @@ export default function Services({ services }: ServicesProps) {
 
                 {/* Card Bottom / Deliverable & CTA */}
                 <div className="mt-4 pt-4 border-t-[2.5px] border-black flex flex-col gap-3">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-[9px] font-black text-text-primary uppercase tracking-wider">
+                  <div className="flex items-start gap-1.5">
+                    <span className="font-mono text-[9px] font-black text-text-primary uppercase tracking-wider mt-0.5">
                       Deliverable:
                     </span>
-                    <span className="font-mono text-[10px] font-bold text-text-secondary truncate">
+                    <span className="font-mono text-[10px] font-bold text-text-secondary leading-snug">
                       {service.deliverable}
                     </span>
                   </div>
